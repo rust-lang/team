@@ -17,10 +17,11 @@ branches = ["gh-pages", "main"]
 tags = ["*"]
 
 [[crates-io]]
-crates = [
-    "rustlings",
-    "rustlings-macros",
-]
-publish-workflow = "publish-crates-io.yml‎"
+crates = ["rustlings"]
+publish-workflow = "publish-crates-io.yml"
 publish-environment = "publish"
 teams = ["rustlings"]
+
+# Obsolete crate
+[[crates-io]]
+crates = ["rustlings-macros"]
