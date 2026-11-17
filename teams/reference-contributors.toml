@@ -7,7 +7,7 @@ members = [
     "PLeVasseur",
     "DanielEScherzer",
 ]
-alumni = []
+alums = []
 
 [permissions]
 crater = true
