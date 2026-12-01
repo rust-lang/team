@@ -15,10 +15,24 @@ alumni = [
     "ehuss",
 ]
 
+[permissions]
+crater = true
+perf = true
+dev-desktop = true
+bors.rust.review = true
+
 [[github]]
 orgs = ["rust-lang", "rust-lang-nursery"]
+
+[rfcbot]
+label = "T-lang-docs"
+name = "Lang docs"
+ping = "rust-lang/lang-docs"
 
 [website]
 name = "lang-docs team"
 description = "Developing and writing the docs related to the lang team"
 zulip-stream = "t-lang-docs"
+
+[[zulip-groups]]
+name = "T-lang-docs"
