@@ -1,0 +1,29 @@
+name = "reference-contributors"
+subteam-of = "lang-docs"
+
+[people]
+leads = []
+members = [
+    "PLeVasseur",
+    "DanielEScherzer",
+]
+alumni = []
+
+[permissions]
+crater = true
+perf = true
+dev-desktop = true
+bors.rust.review = true
+
+[website]
+name = "Reference contributors"
+description = "Regular contributors to the Rust Reference"
+repo = "https://github.com/rust-lang/reference"
+zulip-stream = "t-lang-docs/reference"
+
+[[github]]
+orgs = ["rust-lang"]
+extra-teams = ["lang-docs"]
+
+[[zulip-groups]]
+name = "T-reference-contributors"
