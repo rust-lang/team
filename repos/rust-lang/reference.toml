@@ -10,6 +10,7 @@ build-type = "workflow"
 [access.teams]
 lang = "write"
 lang-docs = "write"
+reference-contributors = "write"
 spec = "write"
 spec-contributors = "write"
 
