@@ -4,4 +4,3 @@ description = "Monitoring of external API services Rust infrastructure relies up
 bots = []
 
 [access.teams]
-infra = "write"
