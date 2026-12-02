@@ -29,3 +29,6 @@ alumni = []
 [permissions]
 perf = true
 bors.rust.try = true
+
+[[github]]
+orgs = ["rust-lang"]
