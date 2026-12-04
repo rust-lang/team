@@ -11,3 +11,6 @@ infra = "maintain"
 pattern = "main"
 ci-checks = []
 required-approvals = 0
+
+[[crates-io]]
+crates = ["rust-playground-top-crates"]
