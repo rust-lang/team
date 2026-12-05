@@ -10,7 +10,7 @@ members = [
     "Sakib25800",
     "JonathanBrouwer",
 ]
-alumni = []
+alums = []
 
 [[github]]
 orgs = ["rust-lang"]

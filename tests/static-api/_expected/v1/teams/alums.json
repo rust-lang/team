@@ -1,5 +1,5 @@
 {
-  "name": "alumni",
+  "name": "alums",
   "kind": "marker_team",
   "subteam_of": null,
   "members": [
@@ -10,6 +10,7 @@
       "is_lead": false
     }
   ],
+  "alums": [],
   "alumni": [],
   "github": null,
   "website_data": null,
