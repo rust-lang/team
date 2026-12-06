@@ -11,3 +11,6 @@ wg-compiler-performance = "write"
 pattern = "main"
 ci-checks = ["conclusion"]
 merge-queue = { enabled = true }
+
+[environments.production]
+branches = ["main"]
