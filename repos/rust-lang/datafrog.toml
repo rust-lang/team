@@ -1,7 +1,7 @@
 org = "rust-lang"
 name = "datafrog"
 description = "A lightweight Datalog engine in Rust"
-bots = []
+bots = ["rustbot"]
 
 [access.teams]
 wg-polonius = "write"
