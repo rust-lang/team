@@ -37,7 +37,7 @@ difference = "2.0.0"
 dir-diff = "0.3"
 duct = "1.0.0"
 insta = "1.40.0"
-walkdir = "2.3.1"
+walkdir = "3.0.0"
 
 [workspace]
 members = [
