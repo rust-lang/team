@@ -388,7 +388,8 @@ pub(crate) enum RepoPermission {
     Maintain,
     Triage,
     Moderate,
-    #[serde(alias = "pull")]
+    // While the GitHub UI uses the term 'read', the API still uses the older term 'pull'
+    #[serde(rename(serialize = "pull"), alias = "pull")]
     Read,
 }
 

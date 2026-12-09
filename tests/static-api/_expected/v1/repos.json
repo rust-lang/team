@@ -53,6 +53,10 @@
           "permission": "maintain"
         },
         {
+          "name": "leaderless",
+          "permission": "read"
+        },
+        {
           "name": "renamed-team",
           "permission": "maintain"
         }

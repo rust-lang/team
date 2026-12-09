@@ -952,6 +952,7 @@ pub(crate) struct RepoAccess {
 #[derive(serde::Deserialize, Debug, Clone)]
 #[serde(deny_unknown_fields, rename_all = "kebab-case")]
 pub(crate) enum RepoPermission {
+    Read,
     Triage,
     Moderate,
     Write,

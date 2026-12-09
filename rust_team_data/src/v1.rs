@@ -325,6 +325,7 @@ pub enum RepoPermission {
     Maintain,
     Triage,
     Moderate,
+    Read,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]

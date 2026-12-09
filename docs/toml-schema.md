@@ -418,6 +418,7 @@ See [GitHub's documentation][github-roles] for information on what each role is 
 - `moderate` — For teams who want to moderate and edit issues, discussions, and manage pull requests.
 - `triage` — For teams who want to manage issues, discussions, and pull requests.
   Use `moderate` if the team needs to edit other people's issue descriptions or titles, too.
+- `read` — For teams who only need to view or discuss the repository, e.g. to access a private repository.
 
 [github-roles]: https://help.github.com/en/github/setting-up-and-managing-organizations-and-teams/repository-permission-levels-for-an-organization
 
@@ -425,6 +426,7 @@ See [GitHub's documentation][github-roles] for information on what each role is 
 # The list of teams with access to this repository (required).
 #
 # The key is the team name, and the value is either:
+# - "read"
 # - "triage"
 # - "moderate"
 # - "write"

@@ -12,7 +12,17 @@
     }
   ],
   "alumni": [],
-  "github": null,
+  "github": {
+    "teams": [
+      {
+        "org": "test-org",
+        "name": "leaderless",
+        "members": [
+          0
+        ]
+      }
+    ]
+  },
   "website_data": {
     "name": "Leaderless",
     "description": "Test",

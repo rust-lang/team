@@ -1203,6 +1203,7 @@ pub fn convert_permission(p: &rust_team_data::v1::RepoPermission) -> RepoPermiss
         v1::RepoPermission::Maintain => RepoPermission::Maintain,
         v1::RepoPermission::Triage => RepoPermission::Triage,
         v1::RepoPermission::Moderate => RepoPermission::Moderate,
+        v1::RepoPermission::Read => RepoPermission::Read,
     }
 }
 
