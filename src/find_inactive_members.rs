@@ -6,8 +6,8 @@
 use crate::api::github::{CommitInfo, GitHubApi, UserComment};
 use crate::api::zulip::{MessageInfo, ZulipApi};
 use crate::sync::team_api::TeamApi;
-use chrono::Utc;
 use futures_util::StreamExt;
+use jiff::{SignedDuration, Timestamp};
 use rust_team_data::v1;
 use rust_team_data::v1::TeamKind;
 use std::cmp::Reverse;
@@ -191,7 +191,7 @@ async fn print_results(
         }
     }
 
-    let now = Utc::now();
+    let now = Timestamp::now();
     for (user, info) in users {
         let comments = if info.last_github_comments.is_empty() {
             "never".to_string()
@@ -201,7 +201,7 @@ async fn print_results(
                 info.last_github_comments
                     .iter()
                     .filter_map(|c| c.created_at)
-                    .map(|d| now.signed_duration_since(d).num_days().to_string())
+                    .map(|d| days_since(d, now).to_string())
                     .collect::<Vec<_>>()
                     .join(", ")
             )
@@ -214,7 +214,7 @@ async fn print_results(
                 info.last_github_commits
                     .iter()
                     .map(|c| c.created_at)
-                    .map(|d| now.signed_duration_since(d).num_days().to_string())
+                    .map(|d| days_since(d, now).to_string())
                     .collect::<Vec<_>>()
                     .join(", ")
             )
@@ -245,6 +245,12 @@ async fn print_results(
     Ok(())
 }
 
+/// Returns the number of whole days (24-hour periods) between `timestamp` and `now`, truncated
+/// towards zero.
+fn days_since(timestamp: Timestamp, now: Timestamp) -> i64 {
+    now.duration_since(timestamp).as_hours() / 24
+}
+
 struct UserCache {
     directory: PathBuf,
 }
@@ -262,7 +268,8 @@ impl UserCache {
         let entry: CacheEntry = serde_json::from_slice(&data)?;
 
         // If the cache is too old, do not use it
-        if Utc::now().signed_duration_since(entry.timestamp) > chrono::Duration::days(30) {
+        let thirty_days = SignedDuration::from_hours(30 * 24);
+        if Timestamp::now().duration_since(entry.timestamp) > thirty_days {
             Err(anyhow::anyhow!("Cache entry for {username} is too old"))
         } else {
             Ok(entry.info)
@@ -271,7 +278,7 @@ impl UserCache {
 
     fn store(&self, username: &str, info: UserInfo) -> anyhow::Result<()> {
         let data = serde_json::to_string(&CacheEntry {
-            timestamp: Utc::now(),
+            timestamp: Timestamp::now(),
             info,
         })?;
         std::fs::write(self.path(username), data)?;
@@ -285,7 +292,7 @@ impl UserCache {
 
 #[derive(serde::Serialize, serde::Deserialize)]
 struct CacheEntry {
-    timestamp: chrono::DateTime<Utc>,
+    timestamp: Timestamp,
     info: UserInfo,
 }
 
@@ -307,7 +314,7 @@ impl UserInfo {
     fn zulip_age_days(&self) -> Option<u64> {
         self.last_zulip_messages
             .first()
-            .map(|msg| Utc::now().signed_duration_since(msg.timestamp).num_days() as u64)
+            .map(|msg| days_since(msg.timestamp, Timestamp::now()) as u64)
     }
 
     fn github_comment_age_days(&self) -> Option<u64> {
@@ -315,7 +322,7 @@ impl UserInfo {
             .iter()
             .filter_map(|comment| comment.created_at)
             .next()
-            .map(|date| Utc::now().signed_duration_since(date).num_days() as u64)
+            .map(|date| days_since(date, Timestamp::now()) as u64)
     }
 
     fn github_commit_age_days(&self) -> Option<u64> {
@@ -323,6 +330,6 @@ impl UserInfo {
             .iter()
             .map(|commit| commit.created_at)
             .next()
-            .map(|date| Utc::now().signed_duration_since(date).num_days() as u64)
+            .map(|date| days_since(date, Timestamp::now()) as u64)
     }
 }

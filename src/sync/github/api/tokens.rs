@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use crate::sync::Config;
 use crate::sync::github::api::url::TokenType;
 use anyhow::Context as _;
-use chrono::Duration;
+use jiff::SignedDuration;
 use octocrab::OctocrabBuilder;
 use octocrab::models::{AppId, InstallationId};
 use secrecy::SecretString;
@@ -107,7 +107,7 @@ impl GitHubTokens {
             // Token for finding which repositories are GH apps installed in
             // Create a 1 hour buffer for the token
             let enterprise_token = enterprise_installation_client
-                .installation_token_with_buffer(Duration::hours(1))
+                .installation_token_with_buffer(SignedDuration::from_hours(1))
                 .await?;
 
             let mut enterprise_org_tokens = HashMap::new();
@@ -129,7 +129,7 @@ impl GitHubTokens {
                 let org_client = enterprise_app_client.installation(org_installation.id)?;
                 // Generate an enterprise app installation token for the given org
                 let org_token = org_client
-                    .installation_token_with_buffer(Duration::hours(1))
+                    .installation_token_with_buffer(SignedDuration::from_hours(1))
                     .await?;
                 enterprise_org_tokens.insert(org.clone(), org_token);
             }

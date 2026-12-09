@@ -34,8 +34,8 @@ use crate::sync::team_api::TeamApi;
 use crate::toml_manipulation::{archive_repo, archive_team, move_person_to_alumni};
 use anyhow::{Context, Error, bail, format_err};
 use api::github;
-use chrono::Utc;
 use clap::Parser;
+use jiff::{SignedDuration, Timestamp};
 use log::{error, info, warn};
 use std::collections::{BTreeMap, HashMap};
 use std::path::PathBuf;
@@ -653,7 +653,8 @@ async fn run() -> Result<(), Error> {
                 };
                 let title = format!("Move `{username}` to alumni{title_suffix}");
 
-                let date = Utc::now() + chrono::Duration::days(10);
+                let ten_days = SignedDuration::from_hours(10 * 24);
+                let date = Timestamp::now() + ten_days;
                 let body = match create_pr {
                     CreateAlumniPr::Myself => {
                         format!(
@@ -696,7 +697,7 @@ If you want to keep being a member of Rust teams, please let us know!
                             })
                             .collect::<Vec<_>>()
                             .join("\n"),
-                        date.format("%d.%m.%Y")
+                        date.strftime("%d.%m.%Y")
                     ),
                 };
                 assert!(

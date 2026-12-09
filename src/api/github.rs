@@ -2,7 +2,7 @@ use crate::sync::utils::ResponseExt;
 use anyhow::{Context, Error, bail};
 use base64::Engine;
 use base64::prelude::BASE64_STANDARD;
-use chrono::{DateTime, Duration, Utc};
+use jiff::{SignedDuration, Timestamp};
 use reqwest::header::{self, HeaderValue};
 use reqwest::{Client, ClientBuilder, RequestBuilder};
 use reqwest::{Method, StatusCode};
@@ -143,14 +143,15 @@ impl GitHubApi {
                         .get("x-ratelimit-reset")
                         .and_then(|v| v.to_str().ok())
                         .and_then(|t| t.parse::<u64>().ok())
-                        .and_then(|timestamp| chrono::DateTime::from_timestamp(timestamp as i64, 0))
-                        .map(|d| d + chrono::Duration::seconds(1))
-                        .unwrap_or(Utc::now() + chrono::Duration::minutes(1));
+                        .and_then(|timestamp| Timestamp::from_second(timestamp as i64).ok())
+                        .and_then(|d| d.checked_add(SignedDuration::from_secs(1)).ok())
+                        .unwrap_or(Timestamp::now() + SignedDuration::from_mins(1));
                     eprintln!("Rate limited. Waiting until {reset_at}");
                     let duration = reset_at
-                        .signed_duration_since(Utc::now())
-                        .max(Duration::zero());
-                    tokio::time::sleep(duration.to_std().unwrap()).await;
+                        .duration_since(Timestamp::now())
+                        .max(SignedDuration::ZERO)
+                        .unsigned_abs();
+                    tokio::time::sleep(duration).await;
                     continue;
                 }
 
@@ -342,8 +343,7 @@ query($query: String!, $issueLimit: Int!, $commentLimit: Int!) {
                         let url = comment["url"].as_str().unwrap_or("");
                         let created_at = comment["createdAt"]
                             .as_str()
-                            .and_then(|s| chrono::DateTime::parse_from_rfc3339(s).ok())
-                            .map(|dt| dt.with_timezone(&chrono::Utc));
+                            .and_then(|s| s.parse::<Timestamp>().ok());
 
                         all_comments.push(UserComment {
                             repo_owner: repo_owner.clone(),
@@ -386,9 +386,7 @@ query($query: String!, $issueLimit: Int!, $commentLimit: Int!) {
                 Some(CommitInfo {
                     repo_owner: c.repository.owner.login,
                     repo_name: c.repository.name,
-                    created_at: chrono::DateTime::parse_from_rfc3339(&c.commit.committer?.date?)
-                        .ok()?
-                        .with_timezone(&Utc),
+                    created_at: c.commit.committer?.date?.parse().ok()?,
                 })
             })
             .collect())
@@ -409,7 +407,7 @@ pub struct UserComment {
     pub issue_url: String,
     pub comment_url: String,
     pub body: String,
-    pub created_at: Option<DateTime<Utc>>,
+    pub created_at: Option<Timestamp>,
 }
 
 /// A commit made by a user on a given repository.
@@ -417,5 +415,5 @@ pub struct UserComment {
 pub struct CommitInfo {
     pub repo_owner: String,
     pub repo_name: String,
-    pub created_at: DateTime<Utc>,
+    pub created_at: Timestamp,
 }
