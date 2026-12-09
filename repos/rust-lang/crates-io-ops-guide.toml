@@ -1,0 +1,17 @@
+org = "rust-lang"
+name = "crates-io-ops-guide"
+description = "On-call documentation for crates.io"
+homepage = "https://ops-guide.crates.io"
+bots = ["renovate"]
+private-non-synced = true
+
+[access.teams]
+crates-io = "maintain"
+crates-io-on-call = "write"
+security-response = "triage"
+
+[environments.github-pages]
+branches = ["main"]
+
+[pages]
+build-type = "workflow"
