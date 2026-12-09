@@ -7,9 +7,9 @@ pub mod utils;
 mod zulip;
 
 use anyhow::Context;
-use chrono::Utc;
 use crates_io::SyncCratesIo;
 use github::{GitHubApiRead, GitHubWrite, HttpClient, create_diff};
+use jiff::Timestamp;
 use log::{info, warn};
 use secrecy::SecretString;
 use std::collections::BTreeSet;
@@ -138,8 +138,7 @@ struct RateLimitFmt(octocrab::models::Rate);
 
 impl Display for RateLimitFmt {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        let resets_at =
-            chrono::DateTime::from_timestamp_secs(self.0.reset as i64).unwrap_or(Utc::now());
+        let resets_at = Timestamp::from_second(self.0.reset as i64).unwrap_or(Timestamp::now());
         write!(
             f,
             "{}/{} remaining, resets at {resets_at}",

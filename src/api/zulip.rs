@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use crate::sync::utils::ResponseExt;
 use anyhow::{Error, bail};
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use reqwest::{Client, ClientBuilder, Response};
 use reqwest::{Method, StatusCode};
 use serde::Deserialize;
@@ -115,8 +115,8 @@ impl ZulipApi {
                 .rev()
                 .map(|msg| MessageInfo {
                     subject: msg.subject,
-                    timestamp: DateTime::from_timestamp(msg.timestamp as i64, 0)
-                        .unwrap_or(Utc::now()),
+                    timestamp: Timestamp::from_second(msg.timestamp as i64)
+                        .unwrap_or(Timestamp::now()),
                 })
                 .collect())
         } else {
@@ -192,5 +192,5 @@ impl ZulipUser {
 #[derive(serde::Serialize, serde::Deserialize, Debug, Clone)]
 pub struct MessageInfo {
     pub subject: String,
-    pub timestamp: chrono::DateTime<Utc>,
+    pub timestamp: Timestamp,
 }
