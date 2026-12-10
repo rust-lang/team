@@ -10,6 +10,7 @@ path = "/docs"
 
 [access.teams]
 foo = "maintain"
+leaderless = "read"
 
 [access.individuals]
 user-0 = "moderate"

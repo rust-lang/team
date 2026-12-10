@@ -9,3 +9,6 @@ alumni = []
 [website]
 name = "Leaderless"
 description = "Test"
+
+[[github]]
+orgs = ["test-org"]
