@@ -3,6 +3,7 @@ name = "surveys-private"
 description = "A private repository for survey data that is only accessible to the survey working group (and admins)"
 bots = []
 private-non-synced = true
+delete-branch-on-merge = false
 
 [access.teams]
 survey = "maintain"

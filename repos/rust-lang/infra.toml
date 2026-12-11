@@ -3,6 +3,7 @@ name = "infra"
 description = ""
 bots = []
 private-non-synced = true
+delete-branch-on-merge = false
 
 [access.teams]
 infra = "write"

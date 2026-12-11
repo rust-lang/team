@@ -4,6 +4,7 @@ description = "A bunch of lints to catch common mistakes and improve your Rust c
 homepage = "https://clippy.rust-lang.org/"
 # bors is only used for auxiliary functionality, like squashing and try builds
 bots = ["bors", "rustbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

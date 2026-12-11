@@ -3,6 +3,7 @@ name = "impl-trait-initiative"
 description = "Impl trait lang team initiative"
 homepage = "https://rust-lang.github.io/impl-trait-initiative/"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

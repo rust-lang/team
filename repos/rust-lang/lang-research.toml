@@ -3,6 +3,7 @@ name = "lang-research"
 description = "Rust Lang Research blog: ideas in progress from people working on Rust language design"
 homepage = "https://rust-lang.github.io/lang-research/"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

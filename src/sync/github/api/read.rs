@@ -447,6 +447,7 @@ impl GithubRead for GitHubApiRead {
                 repository(owner: $owner, name: $name) {
                     databaseId
                     autoMergeAllowed
+                    deleteBranchOnMerge
                     description
                     homepageUrl
                     isArchived
@@ -583,6 +584,7 @@ impl GithubRead for GitHubApiRead {
             // Equivalent of `id` of the Rest API
             database_id: u64,
             auto_merge_allowed: Option<bool>,
+            delete_branch_on_merge: Option<bool>,
             description: Option<String>,
             homepage_url: Option<String>,
             is_archived: bool,
@@ -662,6 +664,7 @@ impl GithubRead for GitHubApiRead {
                         name: repo.to_string(),
                         description: repo_response.description.unwrap_or_default(),
                         allow_auto_merge: repo_response.auto_merge_allowed,
+                        delete_branch_on_merge: repo_response.delete_branch_on_merge,
                         archived: repo_response.is_archived,
                         homepage: repo_response.homepage_url,
                         org: org.to_string(),

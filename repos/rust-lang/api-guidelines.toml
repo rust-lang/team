@@ -3,6 +3,7 @@ name = "api-guidelines"
 description = "Rust API guidelines"
 homepage = "https://rust-lang.github.io/api-guidelines/"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

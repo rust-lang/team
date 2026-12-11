@@ -3,6 +3,7 @@ name = "perspectives-on-llms"
 description = "Rust project perspectives on LLMs"
 homepage = "https://rust-lang.github.io/perspectives-on-llms/index.html"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

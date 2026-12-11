@@ -2,6 +2,7 @@ org = "rust-lang"
 name = "google-summer-of-code"
 description = "Rust project ideas for Google Summer of Code"
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 mentorship = "write"

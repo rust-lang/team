@@ -3,6 +3,7 @@ name = "initiative-template"
 description = "A template for lang-team initiatives"
 homepage = "https://nikomatsakis.github.io/initiative-template/"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

@@ -3,6 +3,7 @@ name = "regex"
 description = "An implementation of regular expressions for Rust. This implementation uses finite automata and guarantees linear time matching on all inputs."
 homepage = "https://docs.rs/regex"
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 regex = "maintain"

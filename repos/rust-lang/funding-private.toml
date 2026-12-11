@@ -3,6 +3,7 @@ name = "funding-private"
 description = "Private data related to funding Rust Project contributors"
 bots = []
 private-non-synced = true
+delete-branch-on-merge = false
 
 [access.teams]
 funding = "write"

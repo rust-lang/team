@@ -3,6 +3,7 @@ name = "goals"
 description = "Rust Project Goals tracker"
 homepage = "https://goals.rust-lang.org/"
 bots = ["rustbot", "rfcbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

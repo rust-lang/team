@@ -3,6 +3,7 @@ name = "edition-team"
 description = "Home of the Rust edition team"
 homepage = "https://edition-team.rust-lang.org/"
 bots = ["rustbot", "rfcbot"]
+delete-branch-on-merge = false
 
 [access.teams]
 edition = "maintain"

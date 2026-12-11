@@ -3,6 +3,7 @@ name = "book"
 description = "The Rust Programming Language"
 homepage = "https://doc.rust-lang.org/book/"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

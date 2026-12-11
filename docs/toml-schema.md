@@ -364,6 +364,11 @@ bots = ["bors", "rustbot"]
 # not synchronized by automation. If you need to create a private
 # repository, please consult with the Infrastructure Team.
 private-non-synced = false
+# Whether to automatically delete head branches after their pull requests
+# are merged (optional - default `true`).
+# Note that this default differs from GitHub's, which is `false`.
+# See https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches
+delete-branch-on-merge = true
 ```
 
 #### Bots

@@ -3,6 +3,7 @@ name = "glob"
 description = "Support for matching file paths against Unix shell style patterns."
 homepage = "https://doc.rust-lang.org/glob"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [access.teams]
 crate-maintainers = "maintain"

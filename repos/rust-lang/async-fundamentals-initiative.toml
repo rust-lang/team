@@ -3,6 +3,7 @@ name = "async-fundamentals-initiative"
 description = ""
 homepage = "https://rust-lang.github.io/async-fundamentals-initiative/"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

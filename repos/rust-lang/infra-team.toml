@@ -3,6 +3,7 @@ name = "infra-team"
 description = "Coordination repository for the Rust infra team"
 homepage = "https://www.rust-lang.org/governance/teams/infra"
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 infra = "write"

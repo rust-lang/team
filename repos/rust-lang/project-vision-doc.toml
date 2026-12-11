@@ -4,6 +4,7 @@ description = "Project Vision Doc"
 homepage = "https://rust-lang.github.io/project-vision-doc/"
 bots = ["rustbot", "rfcbot"]
 private-non-synced = true
+delete-branch-on-merge = false
 
 [access.teams]
 project-vision-doc-2025 = "maintain"

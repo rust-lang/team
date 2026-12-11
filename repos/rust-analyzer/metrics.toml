@@ -3,6 +3,7 @@ name = "metrics"
 description = ""
 homepage = "https://rust-analyzer.github.io/metrics/"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"
