@@ -3,6 +3,7 @@ name = "reference"
 description = "The Rust Reference"
 homepage = "https://doc.rust-lang.org/nightly/reference/"
 bots = ["rustbot", "rfcbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

@@ -3,6 +3,7 @@ name = "edition-guide"
 description = "A guide to changes between various editions of Rust"
 homepage = "https://doc.rust-lang.org/nightly/edition-guide/"
 bots = ["rustbot", "rfcbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

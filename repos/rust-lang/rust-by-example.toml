@@ -3,6 +3,7 @@ name = "rust-by-example"
 description = "Learn Rust with examples (Live code editor included)"
 homepage = "https://doc.rust-lang.org/stable/rust-by-example/"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

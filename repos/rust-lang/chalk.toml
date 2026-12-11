@@ -3,6 +3,7 @@ name = "chalk"
 description = "An implementation and definition of the Rust trait system using a PROLOG-like logic solver"
 homepage = "https://rust-lang.github.io/chalk/book/"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

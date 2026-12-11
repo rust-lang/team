@@ -3,6 +3,7 @@ name = "flate2-rs"
 description = "DEFLATE, gzip, and zlib bindings for Rust"
 homepage = "https://docs.rs/flate2"
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 crate-maintainers = "maintain"

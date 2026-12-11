@@ -3,6 +3,7 @@ name = "rust-playground"
 description = "The Rust Playground"
 homepage = "https://play.rust-lang.org/"
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 infra = "maintain"

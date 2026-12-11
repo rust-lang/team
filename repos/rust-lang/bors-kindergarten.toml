@@ -2,6 +2,7 @@ org = "rust-lang"
 name = "bors-kindergarten"
 description = "Experimental repository for testing the behavior of the new bors implementation."
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [access.teams]
 all = "write"

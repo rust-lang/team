@@ -2,6 +2,7 @@ org = "rust-lang"
 name = "rustwide"
 description = "Execute your code on the Rust ecosystem."
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 infra = "write"

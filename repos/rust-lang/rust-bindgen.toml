@@ -3,6 +3,7 @@ name = "rust-bindgen"
 description = "Automatically generates Rust FFI bindings to C (and some C++) libraries."
 homepage = "https://rust-lang.github.io/rust-bindgen/"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

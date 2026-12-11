@@ -585,6 +585,7 @@ impl SyncGitHub {
                         homepage: expected_repo.homepage.clone(),
                         archived: false,
                         auto_merge_enabled: expected_repo.auto_merge_enabled,
+                        delete_branch_on_merge: expected_repo.delete_branch_on_merge,
                     },
                     permissions,
                     rulesets,
@@ -630,12 +631,14 @@ impl SyncGitHub {
             homepage: actual_repo.homepage.clone(),
             archived: actual_repo.archived,
             auto_merge_enabled: actual_repo.allow_auto_merge.unwrap_or(false),
+            delete_branch_on_merge: actual_repo.delete_branch_on_merge.unwrap_or(false),
         };
         let new_settings = RepoSettings {
             description: expected_repo.description.clone(),
             homepage: expected_repo.homepage.clone(),
             archived: expected_repo.archived,
             auto_merge_enabled: expected_repo.auto_merge_enabled,
+            delete_branch_on_merge: expected_repo.delete_branch_on_merge,
         };
 
         let existing_installations = self
@@ -1544,6 +1547,7 @@ impl std::fmt::Display for CreateRepoDiff {
             homepage,
             archived: _,
             auto_merge_enabled,
+            delete_branch_on_merge,
         } = &settings;
 
         writeln!(f, "➕ Creating repo:")?;
@@ -1552,6 +1556,10 @@ impl std::fmt::Display for CreateRepoDiff {
         writeln!(f, "  Description: {description}")?;
         writeln!(f, "  Homepage: {homepage:?}")?;
         writeln!(f, "  Auto-merge: {auto_merge_enabled}")?;
+        writeln!(
+            f,
+            "  Automatically delete head branches: {delete_branch_on_merge}"
+        )?;
         writeln!(f, "  Permissions:")?;
         for diff in permissions {
             write!(f, "{diff}")?;
@@ -1816,6 +1824,7 @@ impl std::fmt::Display for UpdateRepoDiff {
             homepage,
             archived,
             auto_merge_enabled,
+            delete_branch_on_merge,
         } = settings_old;
         match (description.as_str(), settings_new.description.as_str()) {
             ("", "") => {}
@@ -1840,6 +1849,11 @@ impl std::fmt::Display for UpdateRepoDiff {
         match (auto_merge_enabled, &settings_new.auto_merge_enabled) {
             (false, true) => writeln!(f, "  Enable auto-merge")?,
             (true, false) => writeln!(f, "  Disable auto-merge")?,
+            _ => {}
+        }
+        match (delete_branch_on_merge, &settings_new.delete_branch_on_merge) {
+            (false, true) => writeln!(f, "  Enable automatic deletion of head branches")?,
+            (true, false) => writeln!(f, "  Disable automatic deletion of head branches")?,
             _ => {}
         }
         if !permission_diffs.is_empty() {

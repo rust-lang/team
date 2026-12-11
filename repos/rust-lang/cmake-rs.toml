@@ -3,6 +3,7 @@ name = 'cmake-rs'
 description = 'Rust build dependency for running cmake'
 homepage = "https://docs.rs/cmake"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

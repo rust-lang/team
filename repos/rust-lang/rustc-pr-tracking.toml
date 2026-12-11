@@ -3,6 +3,7 @@ name = "rustc-pr-tracking"
 description = "Statistics about PRs on the rustc repository."
 homepage = "https://rust-lang.github.io/rustc-pr-tracking/"
 bots = ["highfive"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

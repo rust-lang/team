@@ -2,6 +2,7 @@ org = "rust-analyzer"
 name = "rustc-auto-publish"
 description = ""
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 rust-analyzer = "maintain"

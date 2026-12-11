@@ -233,6 +233,7 @@ impl<'a> Generator<'a> {
                 pages: convert_pages(r)?,
                 archived,
                 auto_merge_enabled: !merges_managed_by_bors,
+                delete_branch_on_merge: r.delete_branch_on_merge,
                 custom_properties: {
                     let mut properties = r.custom_properties.clone();
                     if r.org != "rust-lang"

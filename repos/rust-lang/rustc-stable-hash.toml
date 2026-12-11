@@ -2,6 +2,7 @@ org = "rust-lang"
 name = "rustc-stable-hash"
 description = "A stable hashing algorithm used by rustc: cross-platform, deterministic, not secure"
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 compiler = "write"

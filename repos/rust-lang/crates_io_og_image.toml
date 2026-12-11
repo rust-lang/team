@@ -3,6 +3,7 @@ name = "crates_io_og_image"
 description = "OpenGraph image generation for crates.io packages"
 homepage = "https://crates.io/crates/crates_io_og_image"
 bots = ["rustbot", "forking-renovate"]
+delete-branch-on-merge = false
 
 [access.teams]
 crates-io = "write"

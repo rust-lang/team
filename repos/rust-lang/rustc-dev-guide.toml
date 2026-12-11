@@ -3,6 +3,7 @@ name = "rustc-dev-guide"
 description = "A guide to how rustc works and how to contribute to it."
 homepage = "https://rustc-dev-guide.rust-lang.org"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

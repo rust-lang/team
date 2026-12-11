@@ -2,6 +2,7 @@ org = "rust-lang"
 name = "measureme"
 description = "Support crate for rustc's self-profiling feature"
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 compiler = "write"

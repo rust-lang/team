@@ -3,6 +3,7 @@ name = "project-const-generics"
 description = ""
 homepage = "https://rust-lang.github.io/project-const-generics/"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

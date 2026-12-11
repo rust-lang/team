@@ -3,6 +3,7 @@ name = "git2-rs"
 description = "libgit2 bindings for Rust"
 homepage = "https://docs.rs/git2"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [access.teams]
 cargo = "write"

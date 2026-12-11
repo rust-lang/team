@@ -3,6 +3,7 @@ name = "hashbrown"
 description = "Rust port of Google's SwissTable hash map"
 homepage = "https://rust-lang.github.io/hashbrown"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"
