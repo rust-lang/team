@@ -27,7 +27,7 @@ rustup = "write"
 rust-analyzer = "write"
 style = "write"
 types = "write"
-triage = "write"
+triage = "moderate"
 trusted-contributors = "moderate"
 
 # Only `bors` can push to `main`
