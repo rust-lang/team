@@ -3,6 +3,7 @@ name = "log"
 description = "Logging implementation for Rust"
 homepage = "https://docs.rs/log"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [access.teams]
 crate-maintainers = "maintain"

@@ -110,6 +110,7 @@
   "archived": false,
   "private": false,
   "auto_merge_enabled": true,
+  "delete_branch_on_merge": false,
   "custom_properties": {
     "colors": [
       "red",

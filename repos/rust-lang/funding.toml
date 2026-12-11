@@ -3,6 +3,7 @@ name = "funding"
 description = "Discussions about funding Rust maintainers"
 homepage = "https://rust-lang.github.io/funding/"
 bots = ["rfcbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

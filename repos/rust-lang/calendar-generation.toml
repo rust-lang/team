@@ -2,6 +2,7 @@ org = "rust-lang"
 name = "calendar-generation"
 description = "Generate iCalendar documents from calendar specifications in TOML. See rust-lang/calendar."
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [access.teams]
 compiler = "write"

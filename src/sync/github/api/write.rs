@@ -173,6 +173,7 @@ impl GitHubWrite {
             homepage: &'a Option<&'a str>,
             auto_init: bool,
             allow_auto_merge: bool,
+            delete_branch_on_merge: bool,
         }
         let req = &Req {
             name,
@@ -180,6 +181,7 @@ impl GitHubWrite {
             homepage: &settings.homepage.as_deref(),
             auto_init: true,
             allow_auto_merge: settings.auto_merge_enabled,
+            delete_branch_on_merge: settings.delete_branch_on_merge,
         };
         debug!("Creating the repo {org}/{name} with {req:?}");
         if self.dry_run {
@@ -192,6 +194,7 @@ impl GitHubWrite {
                 archived: false,
                 private: false,
                 allow_auto_merge: Some(settings.auto_merge_enabled),
+                delete_branch_on_merge: Some(settings.delete_branch_on_merge),
                 branch_protections: vec![],
                 collaborators: vec![],
                 ruleset_ids: vec![],
@@ -219,12 +222,14 @@ impl GitHubWrite {
             homepage: &'a Option<&'a str>,
             archived: bool,
             allow_auto_merge: bool,
+            delete_branch_on_merge: bool,
         }
         let req = Req {
             description: &settings.description,
             homepage: &settings.homepage.as_deref(),
             archived: settings.archived,
             allow_auto_merge: settings.auto_merge_enabled,
+            delete_branch_on_merge: settings.delete_branch_on_merge,
         };
         debug!("Editing repo {org}/{repo_name} with {req:?}");
         if !self.dry_run {

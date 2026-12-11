@@ -3,6 +3,7 @@ name = "project-const-traits"
 description = "Const Traits Project Group"
 homepage = "https://rust-lang.github.io/project-const-traits/"
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 project-const-traits = "maintain"

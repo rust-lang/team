@@ -160,9 +160,10 @@ impl DataModel {
                     org: repo.org.clone(),
                     description: repo.description.clone(),
                     homepage: repo.homepage.clone(),
-                    archived: false,
+                    archived: repo.archived,
                     private: false,
                     allow_auto_merge: None,
+                    delete_branch_on_merge: Some(repo.delete_branch_on_merge),
                     // Branch protections are deprecated so we don't test them anymore
                     branch_protections: vec![],
                     collaborators,
@@ -352,6 +353,8 @@ pub struct RepoData {
     pub archived: bool,
     #[builder(default)]
     pub allow_auto_merge: bool,
+    #[builder(default = true)]
+    pub delete_branch_on_merge: bool,
     #[builder(default)]
     pub branch_protections: Vec<v1::BranchProtection>,
     #[builder(default)]
@@ -395,6 +398,7 @@ impl From<RepoData> for v1::Repo {
             members,
             archived,
             allow_auto_merge,
+            delete_branch_on_merge,
             branch_protections,
             environments,
             pages,
@@ -415,6 +419,7 @@ impl From<RepoData> for v1::Repo {
             archived,
             private: false,
             auto_merge_enabled: allow_auto_merge,
+            delete_branch_on_merge,
             custom_properties,
         }
     }

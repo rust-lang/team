@@ -871,6 +871,8 @@ pub(crate) struct Repo {
     pub environments: BTreeMap<String, Environment>,
     #[serde(default)]
     pages: Option<RawPages>,
+    #[serde(default = "default_true")]
+    pub delete_branch_on_merge: bool,
     #[serde(default)]
     pub custom_properties: BTreeMap<String, rust_team_data::v1::CustomPropertyValue>,
 }

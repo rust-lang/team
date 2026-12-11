@@ -3,6 +3,7 @@ name = "project-assumptions-on-binders"
 description = ""
 homepage = "https://rust-lang.github.io/project-assumptions-on-binders/"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

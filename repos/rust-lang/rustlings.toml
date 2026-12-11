@@ -3,6 +3,7 @@ name = "rustlings"
 description = ":crab: Small exercises to get you used to reading and writing Rust code!"
 homepage = "https://rustlings.rust-lang.org"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

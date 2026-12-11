@@ -242,6 +242,10 @@ pub struct Repo {
     // Is the GitHub "Auto-merge" option enabled?
     // https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request
     pub auto_merge_enabled: bool,
+    // Is the GitHub "Automatically delete head branches" option enabled?
+    // https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches
+    #[serde(default = "default_true")]
+    pub delete_branch_on_merge: bool,
     pub custom_properties: IndexMap<String, CustomPropertyValue>,
 }
 

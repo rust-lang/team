@@ -3,6 +3,7 @@ name = "beyond-refs"
 description = "Wiki for design work going beyond Rust's current reference types"
 homepage = "https://rust-lang.github.io/beyond-refs/"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

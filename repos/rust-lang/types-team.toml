@@ -3,6 +3,7 @@ name = "types-team"
 description = "Home of the \"types team\", affiliated with the compiler and lang teams."
 homepage = "https://rust-lang.github.io/types-team/"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

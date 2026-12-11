@@ -3,6 +3,7 @@ name = "pkg-config-rs"
 description = "Build library for invoking pkg-config for Rust"
 homepage = "https://docs.rs/pkg-config"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

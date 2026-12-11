@@ -37,5 +37,6 @@
   "archived": true,
   "private": false,
   "auto_merge_enabled": true,
+  "delete_branch_on_merge": true,
   "custom_properties": {}
 }

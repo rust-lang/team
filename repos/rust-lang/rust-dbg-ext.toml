@@ -2,5 +2,6 @@ org = "rust-lang"
 name = "rust-dbg-ext"
 description = ""
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]

@@ -3,6 +3,7 @@ name = "project-goal-reference-expansion"
 description = "Project Goal coordination repository for expansion of the Rust Reference"
 homepage = "https://github.com/rust-lang/goals/blob/main/src/2025h2/reference-expansion.md"
 bots = []
+delete-branch-on-merge = false
 
 [pages]
 build-type = "workflow"

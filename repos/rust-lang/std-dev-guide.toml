@@ -3,6 +3,7 @@ name = "std-dev-guide"
 description = "Guide for standard library developers"
 homepage = "https://std-dev-guide.rust-lang.org"
 bots = ["rustbot"]
+delete-branch-on-merge = false
 
 [pages]
 build-type = "legacy"

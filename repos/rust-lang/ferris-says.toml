@@ -3,6 +3,7 @@ name = "ferris-says"
 description = "A Rust flavored implementation of `cowsay`"
 homepage = "https://crates.io/crates/ferris-says"
 bots = []
+delete-branch-on-merge = false
 
 [access.teams]
 crate-maintainers = "maintain"

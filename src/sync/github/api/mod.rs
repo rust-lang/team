@@ -432,6 +432,8 @@ pub(crate) struct Repo {
     pub(crate) private: bool,
     #[serde(default)]
     pub(crate) allow_auto_merge: Option<bool>,
+    #[serde(default)]
+    pub(crate) delete_branch_on_merge: Option<bool>,
     // (pattern, branch protection ID)
     #[serde(default)]
     pub(crate) branch_protections: Vec<(String, String)>,
@@ -531,6 +533,7 @@ pub(crate) struct RepoSettings {
     pub homepage: Option<String>,
     pub archived: bool,
     pub auto_merge_enabled: bool,
+    pub delete_branch_on_merge: bool,
 }
 
 #[derive(Debug)]

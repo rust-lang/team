@@ -216,12 +216,14 @@ async fn repo_change_description() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "bar",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -260,6 +262,7 @@ async fn repo_change_homepage() {
                         ),
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
@@ -268,6 +271,7 @@ async fn repo_change_homepage() {
                         ),
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -281,6 +285,109 @@ async fn repo_change_homepage() {
         ),
     ]
     "#);
+}
+
+#[tokio::test]
+async fn repo_disable_delete_branch_on_merge() {
+    let mut model = DataModel::default();
+    model.create_repo(RepoData::new("repo1"));
+    let gh = model.gh_model();
+    model.get_repo("repo1").delete_branch_on_merge = false;
+
+    let diff = model.diff_repos(gh).await;
+    insta::assert_debug_snapshot!(diff, @r#"
+    [
+        Update(
+            UpdateRepoDiff {
+                org: "rust-lang",
+                name: "repo1",
+                repo_id: 0,
+                settings_diff: (
+                    RepoSettings {
+                        description: "",
+                        homepage: None,
+                        archived: false,
+                        auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
+                    },
+                    RepoSettings {
+                        description: "",
+                        homepage: None,
+                        archived: false,
+                        auto_merge_enabled: false,
+                        delete_branch_on_merge: false,
+                    },
+                ),
+                permission_diffs: [],
+                branch_protection_diffs: [],
+                ruleset_diffs: [],
+                environment_diffs: [],
+                pages_diff: None,
+                app_installation_diffs: [],
+                custom_property_diffs: [],
+            },
+        ),
+    ]
+    "#);
+}
+
+#[tokio::test]
+async fn repo_enable_delete_branch_on_merge() {
+    let mut model = DataModel::default();
+    model.create_repo(RepoData::new("repo1").delete_branch_on_merge(false));
+    let gh = model.gh_model();
+    model.get_repo("repo1").delete_branch_on_merge = true;
+
+    let diff = model.diff_repos(gh).await;
+    insta::assert_debug_snapshot!(diff, @r#"
+    [
+        Update(
+            UpdateRepoDiff {
+                org: "rust-lang",
+                name: "repo1",
+                repo_id: 0,
+                settings_diff: (
+                    RepoSettings {
+                        description: "",
+                        homepage: None,
+                        archived: false,
+                        auto_merge_enabled: false,
+                        delete_branch_on_merge: false,
+                    },
+                    RepoSettings {
+                        description: "",
+                        homepage: None,
+                        archived: false,
+                        auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
+                    },
+                ),
+                permission_diffs: [],
+                branch_protection_diffs: [],
+                ruleset_diffs: [],
+                environment_diffs: [],
+                pages_diff: None,
+                app_installation_diffs: [],
+                custom_property_diffs: [],
+            },
+        ),
+    ]
+    "#);
+}
+
+#[tokio::test]
+async fn repo_archived_on_both_sides_ignores_delete_branch_on_merge() {
+    let mut model = DataModel::default();
+    model.create_repo(
+        RepoData::new("repo1")
+            .archived(true)
+            .delete_branch_on_merge(false),
+    );
+    let gh = model.gh_model();
+    model.get_repo("repo1").delete_branch_on_merge = true;
+
+    let diff = model.diff_repos(gh).await;
+    assert!(diff.is_empty());
 }
 
 #[tokio::test]
@@ -309,6 +416,7 @@ async fn repo_create() {
                     homepage: None,
                     archived: false,
                     auto_merge_enabled: false,
+                    delete_branch_on_merge: true,
                 },
                 permissions: [
                     RepoPermissionAssignmentDiff {
@@ -407,12 +515,14 @@ async fn repo_pages_delete() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -466,12 +576,14 @@ async fn repo_pages_create() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -520,12 +632,14 @@ async fn repo_pages_update() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -585,12 +699,14 @@ async fn repo_add_member() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [
@@ -642,12 +758,14 @@ async fn repo_change_member_permissions() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [
@@ -695,12 +813,14 @@ async fn repo_remove_member() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [
@@ -749,12 +869,14 @@ async fn repo_add_team() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [
@@ -801,12 +923,14 @@ async fn repo_change_team_permissions() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [
@@ -854,12 +978,14 @@ async fn repo_remove_team() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [
@@ -906,12 +1032,14 @@ async fn repo_archive_repo() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: true,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -956,12 +1084,14 @@ async fn repo_add_branch_protection() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1115,12 +1245,14 @@ async fn repo_update_branch_protection() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1272,12 +1404,14 @@ async fn repo_remove_branch_protection() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1409,12 +1543,14 @@ async fn repo_environment_create() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1471,12 +1607,14 @@ async fn repo_environment_delete() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1540,12 +1678,14 @@ async fn repo_environment_update() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1603,12 +1743,14 @@ async fn repo_environment_update_branches() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1667,12 +1809,14 @@ async fn repo_add_custom_property() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1723,12 +1867,14 @@ async fn repo_add_bool_custom_property() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1779,12 +1925,14 @@ async fn repo_add_string_array_custom_property() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1853,12 +2001,14 @@ async fn repo_remove_custom_property() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
@@ -1907,12 +2057,14 @@ async fn repo_custom_property_undefined_at_org() {
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                     RepoSettings {
                         description: "",
                         homepage: None,
                         archived: false,
                         auto_merge_enabled: false,
+                        delete_branch_on_merge: true,
                     },
                 ),
                 permission_diffs: [],
