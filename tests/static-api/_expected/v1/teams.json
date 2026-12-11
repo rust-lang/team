@@ -1,6 +1,6 @@
 {
-  "alumni": {
-    "name": "alumni",
+  "alums": {
+    "name": "alums",
     "kind": "marker_team",
     "subteam_of": null,
     "members": [
@@ -11,6 +11,7 @@
         "is_lead": false
       }
     ],
+    "alums": [],
     "alumni": [],
     "github": null,
     "website_data": null,
@@ -35,6 +36,7 @@
         "is_lead": false
       }
     ],
+    "alums": [],
     "alumni": [],
     "github": {
       "teams": [
@@ -81,6 +83,7 @@
         "is_lead": false
       }
     ],
+    "alums": [],
     "alumni": [],
     "github": null,
     "website_data": null,
@@ -99,6 +102,7 @@
         "is_lead": false
       }
     ],
+    "alums": [],
     "alumni": [],
     "github": {
       "teams": [
@@ -128,6 +132,7 @@
     "kind": "team",
     "subteam_of": null,
     "members": [],
+    "alums": [],
     "alumni": [],
     "github": null,
     "website_data": {
@@ -167,6 +172,7 @@
         "is_lead": false
       }
     ],
+    "alums": [],
     "alumni": [],
     "github": null,
     "website_data": {
@@ -194,6 +200,20 @@
         "roles": [
           "convener"
         ]
+      }
+    ],
+    "alums": [
+      {
+        "name": "Zeroth user",
+        "github": "user-0",
+        "github_id": 0,
+        "is_lead": false
+      },
+      {
+        "name": "Fifth user",
+        "github": "user-5",
+        "github_id": 5,
+        "is_lead": false
       }
     ],
     "alumni": [
