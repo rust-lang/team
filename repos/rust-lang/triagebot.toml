@@ -1,6 +1,6 @@
-org = 'rust-lang'
-name = 'triagebot'
-description = 'Automation/tooling for Rust spaces'
+org = "rust-lang"
+name = "triagebot"
+description = "Automation/tooling for Rust spaces"
 homepage = "https://triage.rust-lang.org"
 bots = ["rustbot"]
 
@@ -12,3 +12,6 @@ triagebot = "maintain"
 pattern = "main"
 ci-checks = ["ci"]
 merge-queue = { enabled = true }
+
+[environments.production]
+branches = ["gh-readonly-queue/main/*", "main"]
