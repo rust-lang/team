@@ -21,6 +21,7 @@ members = [
     { github = "lcnr", roles = [] },
     { github = "madsmtm", roles = ["cc-maintainer"] },
     { github = "NobodyXu", roles = ["cc-maintainer"] },
+    { github = "waltuov", roles = ["cc-maintainer"] },
     { github = "sdroege", roles = ["pkg-config-maintainer"] },
     { github = "tgross35", roles = ["compiler-builtins-maintainer", "getopts-maintainer", "glob-maintainer", "libc-maintainer"] },
     { github = "the8472", roles = [] },
