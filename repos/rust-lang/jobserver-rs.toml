@@ -2,7 +2,7 @@ org = "rust-lang"
 name = "jobserver-rs"
 description = "An implementation of the GNU Make jobserver for Rust"
 homepage = "https://docs.rs/jobserver"
-bots = []
+bots = ["rustbot"]
 
 [pages]
 build-type = "legacy"
