@@ -31,6 +31,9 @@ branches = ["master"]
 [environments.publish-auto]
 branches = ["master", "release"]
 
+[environments.publish-extension]
+branches = ["master", "release", "trigger-nightly"]
+
 # Library crates - dependencies of rust-analyzer that follow independent semantic versioning.
 [[crates-io]]
 crates = [
