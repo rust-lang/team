@@ -13,6 +13,12 @@ path = "/"
 cargo = "write"
 compiler = "write"
 
+[[rulesets]]
+pattern = "main"
+ci-checks = ["Success gate"]
+required-approvals = 0
+merge-queue = { enabled = true }
+
 [environments.github-pages]
 
 [environments.publish]
