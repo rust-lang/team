@@ -1,0 +1,36 @@
+name: Generate GitHub App Token
+description: Generate a read-only GitHub App token for one organization in the sync-team dry run
+
+inputs:
+  client-id:
+    description: GitHub App client ID (or legacy app ID)
+    required: true
+  private-key:
+    description: GitHub App private key
+    required: true
+  owner:
+    description: GitHub organization to sync
+    required: true
+
+outputs:
+  token:
+    description: GitHub App installation token for the organization
+    value: ${{ steps.app-token.outputs.token }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+      id: app-token
+      with:
+        client-id: ${{ inputs.client-id }}
+        private-key: ${{ inputs.private-key }}
+        # The dry run compares settings across all repositories in this organization.
+        owner: ${{ inputs.owner }} # zizmor: ignore[github-app]
+        # GitHub uses Actions read access for deployment branch policies.
+        permission-actions: read
+        permission-administration: read
+        permission-members: read
+        permission-metadata: read
+        permission-organization-custom-properties: read
+        permission-pages: read
