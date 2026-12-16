@@ -17,6 +17,7 @@
       {
         "org": "test-org",
         "name": "leaderless",
+        "can_ping": true,
         "members": [
           0
         ]

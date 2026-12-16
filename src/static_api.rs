@@ -674,6 +674,7 @@ fn convert_teams<'a>(
                     .map(|team| v1::GitHubTeam {
                         org: team.org.to_string(),
                         name: team.name.to_string(),
+                        can_ping: team.can_ping,
                         members: team.members.into_iter().map(|(_, id)| id).collect(),
                     })
                     .collect::<Vec<_>>(),

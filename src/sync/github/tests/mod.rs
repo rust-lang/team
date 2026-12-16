@@ -31,6 +31,7 @@ async fn team_create() {
                 name: "admins-gh",
                 description: "Managed by the rust-lang/team repository.",
                 privacy: Closed,
+                notification_setting: Enabled,
                 members: [
                     (
                         "mark",
@@ -66,6 +67,7 @@ async fn team_add_member() {
                 name_diff: None,
                 description_diff: None,
                 privacy_diff: None,
+                notification_setting_diff: None,
                 member_diffs: [
                     (
                         "jan",
@@ -145,6 +147,7 @@ async fn team_remove_member() {
                 name_diff: None,
                 description_diff: None,
                 privacy_diff: None,
+                notification_setting_diff: None,
                 member_diffs: [
                     (
                         "jan",

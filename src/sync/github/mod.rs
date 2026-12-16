@@ -8,7 +8,7 @@ use crate::schema;
 use crate::sync::Config;
 use crate::sync::github::api::{
     CustomPropertyValue, GithubRead, Repo, RepoMetadata, RepoPermission, RepoSettings, Ruleset,
-    Team,
+    Team, TeamNotifications,
 };
 use anyhow::Context as _;
 use futures_util::StreamExt;
@@ -391,6 +391,7 @@ impl SyncGitHub {
                     name: github_team.name.clone(),
                     description: DEFAULT_DESCRIPTION.to_owned(),
                     privacy: DEFAULT_PRIVACY,
+                    notification_setting: TeamNotifications::from_can_ping(github_team.can_ping),
                     members,
                 }));
             }
@@ -413,6 +414,12 @@ impl SyncGitHub {
         let mut privacy_diff = None;
         if team.privacy != DEFAULT_PRIVACY {
             privacy_diff = Some((team.privacy, DEFAULT_PRIVACY))
+        }
+
+        let mut notification_setting_diff = None;
+        let can_ping = TeamNotifications::from_can_ping(github_team.can_ping);
+        if team.notification_setting != can_ping {
+            notification_setting_diff = Some((team.notification_setting, can_ping));
         }
 
         let mut member_diffs = Vec::new();
@@ -461,6 +468,7 @@ impl SyncGitHub {
             name_diff,
             description_diff,
             privacy_diff,
+            notification_setting_diff,
             member_diffs,
         }))
     }
@@ -2663,13 +2671,20 @@ struct CreateTeamDiff {
     name: String,
     description: String,
     privacy: TeamPrivacy,
+    notification_setting: TeamNotifications,
     members: Vec<(String, TeamRole)>,
 }
 
 impl CreateTeamDiff {
     async fn apply(self, sync: &GitHubWrite) -> anyhow::Result<()> {
-        sync.create_team(&self.org, &self.name, &self.description, self.privacy)
-            .await?;
+        sync.create_team(
+            &self.org,
+            &self.name,
+            &self.description,
+            self.privacy,
+            self.notification_setting,
+        )
+        .await?;
         for (member_name, role) in self.members {
             MemberDiff::Create(role)
                 .apply(&self.org, &self.name, &member_name, sync)
@@ -2687,6 +2702,7 @@ impl std::fmt::Display for CreateTeamDiff {
             name,
             description,
             privacy,
+            notification_setting,
             members,
         } = self;
 
@@ -2700,6 +2716,14 @@ impl std::fmt::Display for CreateTeamDiff {
             match privacy {
                 TeamPrivacy::Secret => "secret",
                 TeamPrivacy::Closed => "closed",
+            }
+        )?;
+        writeln!(
+            f,
+            "  Notification setting: {}",
+            match notification_setting {
+                TeamNotifications::Enabled => "enabled",
+                TeamNotifications::Disabled => "disabled",
             }
         )?;
         writeln!(f, "  Members:")?;
@@ -2717,6 +2741,7 @@ struct EditTeamDiff {
     name_diff: Option<String>,
     description_diff: Option<(String, String)>,
     privacy_diff: Option<(TeamPrivacy, TeamPrivacy)>,
+    notification_setting_diff: Option<(TeamNotifications, TeamNotifications)>,
     member_diffs: Vec<(String, MemberDiff)>,
 }
 
@@ -2725,6 +2750,7 @@ impl EditTeamDiff {
         if self.name_diff.is_some()
             || self.description_diff.is_some()
             || self.privacy_diff.is_some()
+            || self.notification_setting_diff.is_some()
         {
             sync.edit_team(
                 &self.org,
@@ -2732,6 +2758,7 @@ impl EditTeamDiff {
                 self.name_diff.as_deref(),
                 self.description_diff.as_ref().map(|(_, d)| d.as_str()),
                 self.privacy_diff.map(|(_, p)| p),
+                self.notification_setting_diff.map(|(_, n)| n),
             )
             .await?;
         }
@@ -2752,12 +2779,14 @@ impl EditTeamDiff {
             name_diff,
             description_diff,
             privacy_diff,
+            notification_setting_diff,
             member_diffs,
         } = self;
 
         name_diff.is_none()
             && description_diff.is_none()
             && privacy_diff.is_none()
+            && notification_setting_diff.is_none()
             && member_diffs.is_empty()
     }
 }
@@ -2774,6 +2803,7 @@ impl std::fmt::Display for EditTeamDiff {
             name_diff,
             description_diff,
             privacy_diff,
+            notification_setting_diff,
             member_diffs,
         } = self;
 
@@ -2790,6 +2820,18 @@ impl std::fmt::Display for EditTeamDiff {
                 TeamPrivacy::Closed => "closed",
             };
             writeln!(f, "  New privacy: '{}' => '{}'", display(old), display(new))?;
+        }
+        if let Some((old, new)) = &notification_setting_diff {
+            let display = |notification_setting: &TeamNotifications| match notification_setting {
+                TeamNotifications::Disabled => "disabled",
+                TeamNotifications::Enabled => "enabled",
+            };
+            writeln!(
+                f,
+                "  New notification setting: '{}' => '{}'",
+                display(old),
+                display(new)
+            )?;
         }
         for (member, diff) in member_diffs {
             match diff {

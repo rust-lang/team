@@ -132,6 +132,8 @@ include-all-alumni = false
 [[github]]
 team-name = "overlords-team"  # The name of the GitHub team (optional)
 orgs = ["rust-lang"]  # Organizations to create the team in (required)
+# Send notifications when this team is at-mentioned (optional)
+can_ping = true
 # Include members of these Rust teams in this GitHub team (optional)
 extra-teams = ["bots-nursery"]
 
