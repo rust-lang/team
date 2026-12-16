@@ -1,7 +1,8 @@
 org = "rust-lang"
 name = "jobserver-rs"
-description = ""
-bots = []
+description = "An implementation of the GNU Make jobserver for Rust"
+homepage = "https://docs.rs/jobserver"
+bots = ["rustbot"]
 
 [pages]
 build-type = "legacy"
@@ -11,6 +12,12 @@ path = "/"
 [access.teams]
 cargo = "write"
 compiler = "write"
+
+[[rulesets]]
+pattern = "main"
+ci-checks = ["Success gate"]
+required-approvals = 0
+merge-queue = { enabled = true }
 
 [environments.github-pages]
 
