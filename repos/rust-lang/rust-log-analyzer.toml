@@ -9,7 +9,7 @@ infra = "write"
 
 [[rulesets]]
 pattern = "master"
-ci-checks = ["CI"]
+ci-checks = ["conclusion"]
 required-approvals = 0
 
 [environments.github-pages]
