@@ -12,3 +12,6 @@ pattern = "main"
 ci-checks = ["conclusion"]
 required-approvals = 0
 merge-queue = { enabled = true }
+
+[environments.production]
+branches = ["gh-readonly-queue/main/*"]
