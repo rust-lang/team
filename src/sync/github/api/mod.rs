@@ -418,32 +418,29 @@ pub(crate) struct RepoAppInstallation {
     pub(crate) name: String,
 }
 
-#[derive(serde::Deserialize, Debug, Clone)]
+#[derive(Debug, Clone)]
 pub(crate) struct Repo {
-    #[serde(rename = "id")]
     pub(crate) repo_id: u64,
     pub(crate) name: String,
-    #[serde(alias = "owner", deserialize_with = "repo_owner")]
     pub(crate) org: String,
-    #[serde(deserialize_with = "repo_description")]
     pub(crate) description: String,
     pub(crate) homepage: Option<String>,
     pub(crate) archived: bool,
     pub(crate) private: bool,
-    #[serde(default)]
     pub(crate) allow_auto_merge: Option<bool>,
-    #[serde(default)]
     pub(crate) delete_branch_on_merge: Option<bool>,
     // (pattern, branch protection ID)
-    #[serde(default)]
     pub(crate) branch_protections: Vec<(String, String)>,
-    #[serde(default)]
     pub(crate) collaborators: Vec<RepoUser>,
     /// IDs of rulesets defined directly on the repository (not inherited from the org).
-    #[serde(default)]
     pub(crate) ruleset_ids: Vec<u64>,
-    #[serde(default)]
     pub(crate) environments: Vec<RepoEnvironment>,
+}
+
+#[derive(serde::Deserialize, Debug)]
+pub(crate) struct CreatedRepo {
+    #[serde(rename = "id")]
+    pub(crate) repo_id: u64,
 }
 
 /// An environment of a repository.
@@ -452,27 +449,6 @@ pub(crate) struct RepoEnvironment {
     pub(crate) name: String,
     /// Whether the environment has deployment branch policies, which have to be loaded separately.
     pub(crate) has_branch_policies: bool,
-}
-
-fn repo_owner<'de, D>(deserializer: D) -> Result<String, D::Error>
-where
-    D: serde::de::Deserializer<'de>,
-{
-    let owner = Login::deserialize(deserializer)?;
-    Ok(owner.login)
-}
-
-/// We represent repository description with just a string,
-/// to avoid two default states (`None` or `Some("")`) and to simplify code.
-/// However, GitHub can return the description as `null`.
-/// So using this function, we treat both an empty string and `null` as an
-/// empty string.
-fn repo_description<'de, D>(deserializer: D) -> Result<String, D::Error>
-where
-    D: serde::de::Deserializer<'de>,
-{
-    let description = <Option<String>>::deserialize(deserializer)?;
-    Ok(description.unwrap_or_default())
 }
 
 /// An object with a `login` field

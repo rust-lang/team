@@ -5,8 +5,9 @@ use std::collections::HashSet;
 
 use crate::sync::github::api::url::GitHubUrl;
 use crate::sync::github::api::{
-    CustomPropertyValue, GitHubApiRead, GithubRead, HttpClient, Repo, RepoPermission, RepoSettings,
-    Ruleset, RulesetOp, SetCustomPropertiesRequest, Team, TeamPrivacy, TeamRole, allow_not_found,
+    CreatedRepo, CustomPropertyValue, GitHubApiRead, GithubRead, HttpClient, RepoPermission,
+    RepoSettings, Ruleset, RulesetOp, SetCustomPropertiesRequest, Team, TeamPrivacy, TeamRole,
+    allow_not_found,
 };
 use crate::sync::utils::ResponseExt;
 
@@ -165,7 +166,7 @@ impl GitHubWrite {
         org: &str,
         name: &str,
         settings: &RepoSettings,
-    ) -> anyhow::Result<Repo> {
+    ) -> anyhow::Result<CreatedRepo> {
         #[derive(serde::Serialize, Debug)]
         struct Req<'a> {
             name: &'a str,
@@ -185,21 +186,7 @@ impl GitHubWrite {
         };
         debug!("Creating the repo {org}/{name} with {req:?}");
         if self.dry_run {
-            Ok(Repo {
-                repo_id: 0,
-                name: name.to_string(),
-                org: org.to_string(),
-                description: settings.description.clone(),
-                homepage: settings.homepage.clone(),
-                archived: false,
-                private: false,
-                allow_auto_merge: Some(settings.auto_merge_enabled),
-                delete_branch_on_merge: Some(settings.delete_branch_on_merge),
-                branch_protections: vec![],
-                collaborators: vec![],
-                ruleset_ids: vec![],
-                environments: vec![],
-            })
+            Ok(CreatedRepo { repo_id: 0 })
         } else {
             Ok(self
                 .client
