@@ -20,10 +20,9 @@ members = [
     { github = "Walnut356", roles = ["gsoc"] },
     { github = "Cloud0310", roles = ["gsoc"] },
     # Outreachy
-    { github = "Ajay-singh1", roles = ["outreachy"] },
-    { github = "akintewe", roles = ["outreachy"] },
-    { github = "System625", roles = ["outreachy"] },
-    { github = "Sandijigs", roles = ["outreachy"] },
+    { github = "0xull", roles = ["outreachy"] },
+    { github = "Mslady-jojo", roles = ["outreachy"] },
+    { github = "whiplashvin", roles = ["outreachy"] },
 ]
 alumni = [
     # GSoC
@@ -50,6 +49,11 @@ alumni = [
     { github = "makai410", roles = ["gsoc"] },
     { github = "Pyr0de", roles = ["gsoc"] },
     { github = "secona", roles = ["gsoc"] },
+    # Outreachy
+    { github = "Ajay-singh1", roles = ["outreachy"] },
+    { github = "akintewe", roles = ["outreachy"] },
+    { github = "System625", roles = ["outreachy"] },
+    { github = "Sandijigs", roles = ["outreachy"] },
     # OSPP
     { github = "liwagu", roles = ["ospp"] },
     # External

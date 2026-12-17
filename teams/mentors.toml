@@ -21,13 +21,8 @@ members = [
     # Outreachy
     "jackh726",
     "teor2345",
-    "cramertj",
     "thunderseethe",
     "nikomatsakis",
-    "lqd",
-    "tiif",
-    "marcoieni",
-    "ubiratansoares",
     "nia-e"
 ]
 alumni = [
@@ -41,7 +36,12 @@ alumni = [
     "SparrowLii",
     "celinval",
     "cassaundra",
-    "onur-ozkan"
+    "onur-ozkan",
+    "cramertj",
+    "lqd",
+    "tiif",
+    "marcoieni",
+    "ubiratansoares"
 ]
 
 [[zulip-groups]]
