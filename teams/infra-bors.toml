@@ -15,6 +15,9 @@ alumni = []
 [[github]]
 orgs = ["rust-lang"]
 
+[permissions]
+bors.bors-kindergarten.review = true
+
 [website]
 name = "Bors team"
 description = "Develops the bors merge bot"
