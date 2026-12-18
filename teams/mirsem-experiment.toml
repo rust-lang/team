@@ -1,0 +1,17 @@
+# External collaboration team for working on MIR experiments
+name = "mirsem-experiment"
+kind = "marker-team"
+
+[people]
+leads = []
+members = [
+    "sonmarcho",
+    "protz",
+    "JoJoDeveloping",
+    "giltho",
+    "N1ark",
+]
+alumni = []
+
+[[github]]
+orgs = ["rust-lang"]

@@ -1,0 +1,11 @@
+org = "rust-lang"
+name = "mirsem-experiment"
+description = "Repository for collaborating on MIR experiments"
+bots = ["rustbot"]
+delete-branch-on-merge = false
+
+[access.teams]
+mirsem-experiment = "write"
+
+[[rulesets]]
+pattern = "main"
