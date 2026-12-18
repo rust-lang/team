@@ -3,7 +3,7 @@ name = "docs.rs"
 description = "crates.io documentation generator"
 homepage = "https://docs.rs"
 bots = ["rustbot", "renovate"]
-delete-branch-on-merge = false
+delete-branch-on-merge = true
 
 [access.teams]
 docs-rs = "write"
