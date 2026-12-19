@@ -24,7 +24,7 @@ members = [
     "Tess4552",
     "yara-blue",
 ]
-alumni = []
+alums = []
 
 [permissions]
 perf = true
