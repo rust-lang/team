@@ -58,6 +58,7 @@ pub struct TeamGitHub {
 pub struct GitHubTeam {
     pub org: String,
     pub name: String,
+    pub can_ping: bool,
     pub members: Vec<u64>,
 }
 

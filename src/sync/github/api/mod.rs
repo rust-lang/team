@@ -359,6 +359,7 @@ pub(crate) struct Team {
     pub(crate) name: String,
     pub(crate) description: Option<String>,
     pub(crate) privacy: TeamPrivacy,
+    pub(crate) notification_setting: TeamNotifications,
     /// The slug usually matches the name but can differ.
     /// For example, a team named rustup.rs would have a slug rustup-rs.
     pub(crate) slug: String,
@@ -462,6 +463,24 @@ pub(crate) struct Login {
 pub(crate) enum TeamPrivacy {
     Closed,
     Secret,
+}
+
+#[derive(serde::Serialize, serde::Deserialize, Debug, Eq, PartialEq, Copy, Clone)]
+pub(crate) enum TeamNotifications {
+    #[serde(rename = "notifications_disabled")]
+    Disabled,
+    #[serde(rename = "notifications_enabled")]
+    Enabled,
+}
+impl TeamNotifications {
+    /// Converts from `can_ping` boolean.
+    pub(crate) fn from_can_ping(can_ping: bool) -> TeamNotifications {
+        if can_ping {
+            TeamNotifications::Enabled
+        } else {
+            TeamNotifications::Disabled
+        }
+    }
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Debug, Eq, PartialEq, Copy, Clone)]

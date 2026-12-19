@@ -547,11 +547,13 @@ impl Team {
             }
             members.sort_unstable();
             let name = github.team_name.as_deref().unwrap_or(&self.name);
+            let can_ping = github.can_ping;
 
             for org in &github.orgs {
                 result.push(GitHubTeam {
                     org: org.as_str(),
                     name,
+                    can_ping,
                     members: members.clone(),
                 });
             }
@@ -586,6 +588,7 @@ impl Team {
 pub(crate) struct GitHubTeam<'a> {
     pub(crate) org: &'a str,
     pub(crate) name: &'a str,
+    pub(crate) can_ping: bool,
     pub(crate) members: Vec<(&'a str, u64)>,
 }
 
@@ -648,10 +651,16 @@ impl<'de> Deserialize<'de> for TeamMember {
     }
 }
 
+fn default_can_ping() -> bool {
+    true
+}
+
 #[derive(serde::Deserialize, Clone, Debug)]
 #[serde(rename_all = "kebab-case", deny_unknown_fields)]
 struct GitHubData {
     team_name: Option<String>,
+    #[serde(default = "default_can_ping")]
+    can_ping: bool,
     orgs: Vec<String>,
     #[serde(default)]
     extra_teams: Vec<String>,

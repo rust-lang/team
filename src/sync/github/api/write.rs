@@ -6,8 +6,8 @@ use std::collections::HashSet;
 use crate::sync::github::api::url::GitHubUrl;
 use crate::sync::github::api::{
     CreatedRepo, CustomPropertyValue, GitHubApiRead, GithubRead, HttpClient, RepoPermission,
-    RepoSettings, Ruleset, RulesetOp, SetCustomPropertiesRequest, Team, TeamPrivacy, TeamRole,
-    allow_not_found,
+    RepoSettings, Ruleset, RulesetOp, SetCustomPropertiesRequest, Team, TeamNotifications,
+    TeamPrivacy, TeamRole, allow_not_found,
 };
 use crate::sync::utils::ResponseExt;
 
@@ -31,12 +31,14 @@ impl GitHubWrite {
         name: &str,
         description: &str,
         privacy: TeamPrivacy,
+        notification_setting: TeamNotifications,
     ) -> anyhow::Result<Team> {
         #[derive(serde::Serialize, Debug)]
         struct Req<'a> {
             name: &'a str,
             description: &'a str,
             privacy: TeamPrivacy,
+            notification_setting: TeamNotifications,
         }
         debug!("Creating team '{name}' in '{org}'");
         if self.dry_run {
@@ -47,6 +49,7 @@ impl GitHubWrite {
                 name: name.to_string(),
                 description: Some(description.to_string()),
                 privacy,
+                notification_setting,
                 slug: name.to_string(),
             })
         } else {
@@ -54,6 +57,7 @@ impl GitHubWrite {
                 name,
                 description,
                 privacy,
+                notification_setting,
             };
             Ok(self
                 .client
@@ -72,6 +76,7 @@ impl GitHubWrite {
         new_name: Option<&str>,
         new_description: Option<&str>,
         new_privacy: Option<TeamPrivacy>,
+        new_notification_setting: Option<TeamNotifications>,
     ) -> anyhow::Result<()> {
         #[derive(serde::Serialize, Debug)]
         struct Req<'a> {
@@ -81,11 +86,14 @@ impl GitHubWrite {
             description: Option<&'a str>,
             #[serde(skip_serializing_if = "Option::is_none")]
             privacy: Option<TeamPrivacy>,
+            #[serde(skip_serializing_if = "Option::is_none")]
+            notification_setting: Option<TeamNotifications>,
         }
         let req = Req {
             name: new_name,
             description: new_description,
             privacy: new_privacy,
+            notification_setting: new_notification_setting,
         };
         debug!(
             "Editing team '{name}' in '{org}' with request: {}",

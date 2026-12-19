@@ -14,7 +14,7 @@ use crate::schema;
 use crate::sync::Config;
 use crate::sync::github::api::{
     BranchPolicy, CustomPropertyValue, GithubRead, OrgAppInstallation, Repo, RepoAppInstallation,
-    RepoMetadata, RepoTeam, Ruleset, Team, TeamMember, TeamPrivacy, TeamRole,
+    RepoMetadata, RepoTeam, Ruleset, Team, TeamMember, TeamNotifications, TeamPrivacy, TeamRole,
 };
 use crate::sync::github::{
     OrgMembershipDiff, RepoDiff, SyncGitHub, TeamDiff, api, construct_ruleset, convert_permission,
@@ -127,6 +127,7 @@ impl DataModel {
                     name: gh_team.name.clone(),
                     description: Some("Managed by the rust-lang/team repository.".to_string()),
                     privacy: TeamPrivacy::Closed,
+                    notification_setting: TeamNotifications::Enabled,
                     slug: gh_team.name.clone(),
                 });
 
@@ -326,6 +327,7 @@ impl TeamDataBuilder {
         gh_teams.push(GitHubTeam {
             org: org.to_string(),
             name: name.to_string(),
+            can_ping: true,
             members: members.to_vec(),
         });
         self.gh_teams = Some(gh_teams);

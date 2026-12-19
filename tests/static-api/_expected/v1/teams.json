@@ -41,6 +41,7 @@
         {
           "org": "test-org",
           "name": "foo",
+          "can_ping": true,
           "members": [
             0,
             0
@@ -49,6 +50,7 @@
         {
           "org": "test-org",
           "name": "renamed-team",
+          "can_ping": true,
           "members": [
             0,
             0,
@@ -105,6 +107,7 @@
         {
           "org": "test-org",
           "name": "leaderless",
+          "can_ping": true,
           "members": [
             0
           ]
