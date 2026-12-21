@@ -6,3 +6,6 @@ delete-branch-on-merge = false
 
 [access.teams]
 docker = "maintain"
+
+[environments.docker-hub]
+branches = ["main"]
