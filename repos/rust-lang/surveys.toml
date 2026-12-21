@@ -2,7 +2,7 @@ org = "rust-lang"
 name = "surveys"
 description = "Repo for coordinating the creation, distribution, collection, and analysis of surveys for the Rust project. "
 bots = []
-delete-branch-on-merge = false
+delete-branch-on-merge = true
 
 [access.teams]
 survey = "write"
