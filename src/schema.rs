@@ -941,6 +941,7 @@ pub(crate) enum Bot {
     Renovate,
     ForkingRenovate,
     HerokuDeployAccess,
+    RustTimer,
 }
 
 #[derive(serde::Deserialize, Debug)]

@@ -307,6 +307,7 @@ pub enum Bot {
     Renovate,
     ForkingRenovate,
     HerokuDeployAccess,
+    RustTimer,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
