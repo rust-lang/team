@@ -12,6 +12,7 @@ path = "/"
 
 [access.teams]
 book = "maintain"
+all = "write"
 
 [[rulesets]]
 pattern = "main"
