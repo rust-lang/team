@@ -364,6 +364,7 @@ pub enum MergeBot {
     Bors,
     WorkflowsCratesIo,
     PromoteRelease,
+    Triagebot,
 }
 
 impl MergeBot {
@@ -372,6 +373,7 @@ impl MergeBot {
             MergeBot::WorkflowsCratesIo => 2201425,
             MergeBot::Bors => 278306,
             MergeBot::PromoteRelease => 217112,
+            MergeBot::Triagebot => 59835,
         }
     }
 }

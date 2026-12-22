@@ -143,6 +143,13 @@ pattern = "automation/bors/try-perf-merge"
 bypass-apps = ["bors"]
 prevent-update = true
 
+# Required for pushing docs submodule update PRs by triagebot.
+# Must support force-pushes.
+[[rulesets]]
+pattern = "automation/triagebot/docs-update"
+bypass-apps = ["triagebot"]
+prevent-update = true
+
 [environments.bors]
 branches = ["automation/bors/auto", "automation/bors/try", "automation/bors/try-perf"]
 

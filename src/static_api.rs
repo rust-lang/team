@@ -297,6 +297,7 @@ impl<'a> Generator<'a> {
                 BypassApp::Bors => v1::MergeBot::Bors,
                 BypassApp::WorkflowsCratesIo => v1::MergeBot::WorkflowsCratesIo,
                 BypassApp::PromoteRelease => v1::MergeBot::PromoteRelease,
+                BypassApp::Triagebot => v1::MergeBot::Triagebot,
             })
             .collect()
     }
