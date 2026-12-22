@@ -1,6 +1,8 @@
 use crate::data::Data;
 use crate::schema;
-use crate::schema::{Bot, BypassApp, Email, Permissions, RepoPermission, TeamKind, ZulipMember};
+use crate::schema::{
+    Bot, BypassApp, Email, Permissions, Repo, RepoPermission, TeamKind, ZulipMember,
+};
 use anyhow::{Context as _, Error, ensure};
 use indexmap::IndexMap;
 use log::info;
@@ -29,6 +31,7 @@ impl<'a> Generator<'a> {
     pub(crate) fn generate(&self) -> Result<(), Error> {
         self.generate_teams()?;
         self.generate_repos()?;
+        self.generate_repos_metadata()?;
         self.generate_lists()?;
         self.generate_zulip_groups()?;
         self.generate_zulip_streams()?;
@@ -41,13 +44,17 @@ impl<'a> Generator<'a> {
         Ok(())
     }
 
-    fn generate_repos(&self) -> Result<(), Error> {
-        let mut repos: IndexMap<String, Vec<v1::Repo>> = IndexMap::new();
-        let repo_iter = self
-            .data
+    /// Returns an iterator (repository, archived).
+    fn all_repos(&self) -> impl Iterator<Item = (&Repo, bool)> {
+        self.data
             .repos()
             .map(|repo| (repo, false))
-            .chain(self.data.archived_repos().map(|repo| (repo, true)));
+            .chain(self.data.archived_repos().map(|repo| (repo, true)))
+    }
+
+    fn generate_repos(&self) -> Result<(), Error> {
+        let mut repos: IndexMap<String, Vec<v1::Repo>> = IndexMap::new();
+        let repo_iter = self.all_repos();
 
         for (r, archived) in repo_iter {
             let branch_protections: Vec<_> = r
@@ -260,6 +267,27 @@ impl<'a> Generator<'a> {
             .for_each(|r| r.sort_by(|r1, r2| r1.name.cmp(&r2.name)));
 
         self.add("v1/repos.json", &v1::Repos { repos })?;
+        Ok(())
+    }
+
+    fn generate_repos_metadata(&self) -> Result<(), Error> {
+        let mut repos: IndexMap<String, Vec<v1::RepoMetadata>> = IndexMap::new();
+        let repo_iter = self.all_repos();
+
+        for (r, archived) in repo_iter {
+            let repo = v1::RepoMetadata {
+                org: r.org.clone(),
+                name: r.name.clone(),
+                private: r.private_non_synced.unwrap_or(false),
+                archived,
+            };
+            repos.entry(r.org.clone()).or_default().push(repo);
+        }
+        repos
+            .values_mut()
+            .for_each(|r| r.sort_by(|r1, r2| r1.name.cmp(&r2.name)));
+
+        self.add("v1/repos-metadata.json", &v1::ReposMetadata { repos })?;
         Ok(())
     }
 
