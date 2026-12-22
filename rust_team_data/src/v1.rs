@@ -253,7 +253,14 @@ pub struct Repo {
     // https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches
     #[serde(default = "default_true")]
     pub delete_branch_on_merge: bool,
+    pub pr_creation_policy: PullRequestCreationPolicy,
     pub custom_properties: IndexMap<String, CustomPropertyValue>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub enum PullRequestCreationPolicy {
+    All,
+    CollaboratorsOnly,
 }
 
 /// Contains only the bare minimum information about repositories, used by other bots.

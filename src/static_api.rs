@@ -1,7 +1,8 @@
 use crate::data::Data;
 use crate::schema;
 use crate::schema::{
-    Bot, BypassApp, Email, Permissions, Repo, RepoPermission, TeamKind, ZulipMember,
+    Bot, BypassApp, Email, Permissions, PullRequestCreationPolicy, Repo, RepoPermission, TeamKind,
+    ZulipMember,
 };
 use anyhow::{Context as _, Error, ensure};
 use indexmap::IndexMap;
@@ -241,6 +242,12 @@ impl<'a> Generator<'a> {
                 archived,
                 auto_merge_enabled: !merges_managed_by_bors,
                 delete_branch_on_merge: r.delete_branch_on_merge,
+                pr_creation_policy: match r.pr_creation_policy {
+                    PullRequestCreationPolicy::All => v1::PullRequestCreationPolicy::All,
+                    PullRequestCreationPolicy::Collaborators => {
+                        v1::PullRequestCreationPolicy::CollaboratorsOnly
+                    }
+                },
                 custom_properties: {
                     let mut properties = r.custom_properties.clone();
                     if r.org != "rust-lang"
