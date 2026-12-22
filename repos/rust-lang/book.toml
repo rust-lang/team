@@ -18,6 +18,7 @@ all = "write"
 pattern = "main"
 ci-checks = []
 required-approvals = 0
+allowed-merge-teams = ["book"]
 
 [environments.github-pages]
 branches = ["gh-pages"]
