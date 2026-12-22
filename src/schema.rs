@@ -977,6 +977,7 @@ pub(crate) enum BypassApp {
     Bors,
     WorkflowsCratesIo,
     PromoteRelease,
+    Triagebot,
 }
 
 #[derive(serde::Deserialize, Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
