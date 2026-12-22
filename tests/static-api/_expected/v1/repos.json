@@ -40,7 +40,7 @@
       "private": false,
       "auto_merge_enabled": true,
       "delete_branch_on_merge": true,
-      "pr_creation_policy": "All",
+      "pr_creation_policy": "all",
       "custom_properties": {}
     },
     {
@@ -156,7 +156,7 @@
       "private": false,
       "auto_merge_enabled": true,
       "delete_branch_on_merge": false,
-      "pr_creation_policy": "All",
+      "pr_creation_policy": "all",
       "custom_properties": {
         "colors": [
           "red",

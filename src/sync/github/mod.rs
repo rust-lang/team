@@ -594,6 +594,7 @@ impl SyncGitHub {
                         archived: false,
                         auto_merge_enabled: expected_repo.auto_merge_enabled,
                         delete_branch_on_merge: expected_repo.delete_branch_on_merge,
+                        pull_request_creation_policy: expected_repo.pr_creation_policy.clone(),
                     },
                     permissions,
                     rulesets,
@@ -640,6 +641,7 @@ impl SyncGitHub {
             archived: actual_repo.archived,
             auto_merge_enabled: actual_repo.allow_auto_merge.unwrap_or(false),
             delete_branch_on_merge: actual_repo.delete_branch_on_merge.unwrap_or(false),
+            pull_request_creation_policy: actual_repo.pr_creation_policy,
         };
         let new_settings = RepoSettings {
             description: expected_repo.description.clone(),
@@ -647,6 +649,7 @@ impl SyncGitHub {
             archived: expected_repo.archived,
             auto_merge_enabled: expected_repo.auto_merge_enabled,
             delete_branch_on_merge: expected_repo.delete_branch_on_merge,
+            pull_request_creation_policy: expected_repo.pr_creation_policy.clone(),
         };
 
         let existing_installations = self
@@ -1556,6 +1559,7 @@ impl std::fmt::Display for CreateRepoDiff {
             archived: _,
             auto_merge_enabled,
             delete_branch_on_merge,
+            pull_request_creation_policy,
         } = &settings;
 
         writeln!(f, "➕ Creating repo:")?;
@@ -1568,6 +1572,7 @@ impl std::fmt::Display for CreateRepoDiff {
             f,
             "  Automatically delete head branches: {delete_branch_on_merge}"
         )?;
+        writeln!(f, "  PR creation policy: {pull_request_creation_policy:?}")?;
         writeln!(f, "  Permissions:")?;
         for diff in permissions {
             write!(f, "{diff}")?;
@@ -1833,6 +1838,7 @@ impl std::fmt::Display for UpdateRepoDiff {
             archived,
             auto_merge_enabled,
             delete_branch_on_merge,
+            pull_request_creation_policy,
         } = settings_old;
         match (description.as_str(), settings_new.description.as_str()) {
             ("", "") => {}
@@ -1864,6 +1870,14 @@ impl std::fmt::Display for UpdateRepoDiff {
             (true, false) => writeln!(f, "  Disable automatic deletion of head branches")?,
             _ => {}
         }
+        if *pull_request_creation_policy != settings_new.pull_request_creation_policy {
+            writeln!(
+                f,
+                "  Changing PR creation policy from {pull_request_creation_policy:?} to {:?}",
+                settings_new.pull_request_creation_policy
+            )?;
+        }
+
         if !permission_diffs.is_empty() {
             writeln!(f, "  Permission Changes:")?;
             for permission_diff in permission_diffs {

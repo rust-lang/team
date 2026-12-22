@@ -452,6 +452,7 @@ impl GithubRead for GitHubApiRead {
                     homepageUrl
                     isArchived
                     isPrivate
+                    pullRequestCreationPolicy
                     branchProtectionRules(first: 100) {
                         nodes {
                             id
@@ -579,6 +580,13 @@ impl GithubRead for GitHubApiRead {
         }
 
         #[derive(serde::Deserialize)]
+        #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+        enum PullRequestCreationPolicy {
+            All,
+            CollaboratorsOnly,
+        }
+
+        #[derive(serde::Deserialize)]
         #[serde(rename_all = "camelCase")]
         struct RepoResponse {
             // Equivalent of `id` of the Rest API
@@ -589,6 +597,7 @@ impl GithubRead for GitHubApiRead {
             homepage_url: Option<String>,
             is_archived: bool,
             is_private: bool,
+            pull_request_creation_policy: Option<PullRequestCreationPolicy>,
             branch_protection_rules: BranchProtectionRules,
             rulesets: Option<Rulesets>,
             environments: Environments,
@@ -669,6 +678,17 @@ impl GithubRead for GitHubApiRead {
                         homepage: repo_response.homepage_url,
                         org: org.to_string(),
                         private: repo_response.is_private,
+                        pr_creation_policy: repo_response
+                            .pull_request_creation_policy
+                            .map(|policy| match policy {
+                                PullRequestCreationPolicy::All => {
+                                    rust_team_data::v1::PullRequestCreationPolicy::All
+                                }
+                                PullRequestCreationPolicy::CollaboratorsOnly => {
+                                    rust_team_data::v1::PullRequestCreationPolicy::CollaboratorsOnly
+                                }
+                            })
+                            .unwrap_or(rust_team_data::v1::PullRequestCreationPolicy::All),
                         branch_protections: repo_response
                             .branch_protection_rules
                             .nodes

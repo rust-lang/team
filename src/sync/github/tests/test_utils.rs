@@ -165,6 +165,7 @@ impl DataModel {
                     private: false,
                     allow_auto_merge: None,
                     delete_branch_on_merge: Some(repo.delete_branch_on_merge),
+                    pr_creation_policy: PullRequestCreationPolicy::All,
                     // Branch protections are deprecated so we don't test them anymore
                     branch_protections: vec![],
                     collaborators,
