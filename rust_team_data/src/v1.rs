@@ -92,6 +92,12 @@ pub struct Repos {
     pub repos: IndexMap<String, Vec<Repo>>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct ReposMetadata {
+    #[serde(flatten)]
+    pub repos: IndexMap<String, Vec<RepoMetadata>>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(untagged)]
 pub enum CustomPropertyValue {
@@ -248,6 +254,15 @@ pub struct Repo {
     #[serde(default = "default_true")]
     pub delete_branch_on_merge: bool,
     pub custom_properties: IndexMap<String, CustomPropertyValue>,
+}
+
+/// Contains only the bare minimum information about repositories, used by other bots.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct RepoMetadata {
+    pub org: String,
+    pub name: String,
+    pub archived: bool,
+    pub private: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]

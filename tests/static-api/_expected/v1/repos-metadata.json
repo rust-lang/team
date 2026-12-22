@@ -1,0 +1,16 @@
+{
+  "test-org": [
+    {
+      "org": "test-org",
+      "name": "archived_repo",
+      "archived": true,
+      "private": false
+    },
+    {
+      "org": "test-org",
+      "name": "some_repo",
+      "archived": false,
+      "private": false
+    }
+  ]
+}
