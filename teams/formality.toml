@@ -10,7 +10,7 @@ members = [
     "tiif",
     "nikomatsakis",
 ]
-alumni = []
+alums = []
 
 [website]
 name = "Formality team"

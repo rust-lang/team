@@ -24,7 +24,7 @@ members = [
     { github = "Mslady-jojo", roles = ["outreachy"] },
     { github = "whiplashvin", roles = ["outreachy"] },
 ]
-alumni = [
+alums = [
     # GSoC
     { github = "d-sonuga", roles = ["gsoc"] },
     { github = "mav3ri3k", roles = ["gsoc"] },

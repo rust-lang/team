@@ -5,7 +5,7 @@ subteam-of = "wg-async"
 [people]
 leads = []
 members = []
-alumni = [
+alums = [
     "michaelwoerister",
 ]
 
