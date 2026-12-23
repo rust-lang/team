@@ -1,0 +1,49 @@
+name = "security-advisors"
+kind = "marker-team"
+# TODO: subteam-of = "security" (once bootstrapped)
+
+[people]
+leads = []
+members = [
+    "amousset",
+    "clarfonthey",
+    "cuviper",
+    "davidtwco",
+    "djc",
+    "Eh2406",
+    "emilyalbini",
+    "jdno",
+    "jlizen",
+    "joshlf",
+    "joshtriplett",
+    "Kobzol",
+    "LawnGnome",
+    "m-ou-se",
+    "Manishearth",
+    "marcoieni",
+    "Mark-Simulacrum",
+    "nia-e",
+    "obi1kenobi",
+    "saethlin",
+    "tarcieri",
+    "teor2345",
+    "Turbo87",
+    "ubiratansoares",
+    "walterhpearce",
+]
+alumni = []
+
+[[github]]
+orgs = ["rust-lang"]
+
+[website]
+name = "Security advisors"
+description = "Trusted contributors who advise the Rust Project on security issues in private"
+
+[[zulip-groups]]
+name = "T-security-advisors"
+
+[[zulip-streams]]
+name = "t-security-advisors"
+extra-teams = ["security-response"]
+public-history = false
