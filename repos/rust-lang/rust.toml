@@ -98,7 +98,7 @@ prevent-update = true
 
 [[rulesets]]
 pattern = "*/**/*"
-bypass-apps = ["bors", "promote-release"]
+bypass-apps = ["bors", "promote-release", "triagebot"]
 prevent-update = true
 
 # Required for running try builds created by bors.
