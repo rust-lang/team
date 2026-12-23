@@ -1,6 +1,6 @@
 use log::debug;
 use reqwest::Method;
-use rust_team_data::v1::Pages;
+use rust_team_data::v1::{Pages, PullRequestCreationPolicy};
 use std::collections::HashSet;
 
 use crate::sync::github::api::url::GitHubUrl;
@@ -218,6 +218,7 @@ impl GitHubWrite {
             archived: bool,
             allow_auto_merge: bool,
             delete_branch_on_merge: bool,
+            pull_request_creation_policy: &'a str,
         }
         let req = Req {
             description: &settings.description,
@@ -225,6 +226,10 @@ impl GitHubWrite {
             archived: settings.archived,
             allow_auto_merge: settings.auto_merge_enabled,
             delete_branch_on_merge: settings.delete_branch_on_merge,
+            pull_request_creation_policy: match settings.pull_request_creation_policy {
+                PullRequestCreationPolicy::All => "all",
+                PullRequestCreationPolicy::CollaboratorsOnly => "collaborators_only",
+            },
         };
         debug!("Editing repo {org}/{repo_name} with {req:?}");
         if !self.dry_run {

@@ -371,6 +371,12 @@ private-non-synced = false
 # Note that this default differs from GitHub's, which is `false`.
 # See https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches
 delete-branch-on-merge = true
+# Determine who can open PRs against this repository.
+# The possible values are:
+# - "all": Anyone can open PRs (the default)
+# - "collaborators": Only collaborators (members of teams specified in the [access.teams] table with at least "write"
+#   access) can open PRs.
+pr-creation-policy = "all"
 ```
 
 #### Bots

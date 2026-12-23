@@ -883,6 +883,8 @@ pub(crate) struct Repo {
     #[serde(default = "default_true")]
     pub delete_branch_on_merge: bool,
     #[serde(default)]
+    pub pr_creation_policy: PullRequestCreationPolicy,
+    #[serde(default)]
     pub custom_properties: BTreeMap<String, rust_team_data::v1::CustomPropertyValue>,
 }
 
@@ -935,6 +937,14 @@ impl Repo {
 
         Ok(Some(pages))
     }
+}
+
+#[derive(serde::Deserialize, Default, Debug, Clone, PartialEq)]
+#[serde(rename_all = "kebab-case")]
+pub(crate) enum PullRequestCreationPolicy {
+    #[default]
+    All,
+    Collaborators,
 }
 
 #[derive(serde::Deserialize, Debug, Clone, PartialEq)]

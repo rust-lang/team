@@ -220,6 +220,7 @@ async fn repo_change_description() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "bar",
@@ -227,6 +228,7 @@ async fn repo_change_description() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -266,6 +268,7 @@ async fn repo_change_homepage() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -275,6 +278,7 @@ async fn repo_change_homepage() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -312,6 +316,7 @@ async fn repo_disable_delete_branch_on_merge() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -319,6 +324,7 @@ async fn repo_disable_delete_branch_on_merge() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: false,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -356,6 +362,7 @@ async fn repo_enable_delete_branch_on_merge() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: false,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -363,6 +370,7 @@ async fn repo_enable_delete_branch_on_merge() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -420,6 +428,7 @@ async fn repo_create() {
                     archived: false,
                     auto_merge_enabled: false,
                     delete_branch_on_merge: true,
+                    pull_request_creation_policy: All,
                 },
                 permissions: [
                     RepoPermissionAssignmentDiff {
@@ -519,6 +528,7 @@ async fn repo_pages_delete() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -526,6 +536,7 @@ async fn repo_pages_delete() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -580,6 +591,7 @@ async fn repo_pages_create() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -587,6 +599,7 @@ async fn repo_pages_create() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -636,6 +649,7 @@ async fn repo_pages_update() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -643,6 +657,7 @@ async fn repo_pages_update() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -703,6 +718,7 @@ async fn repo_add_member() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -710,6 +726,7 @@ async fn repo_add_member() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [
@@ -762,6 +779,7 @@ async fn repo_change_member_permissions() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -769,6 +787,7 @@ async fn repo_change_member_permissions() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [
@@ -817,6 +836,7 @@ async fn repo_remove_member() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -824,6 +844,7 @@ async fn repo_remove_member() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [
@@ -873,6 +894,7 @@ async fn repo_add_team() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -880,6 +902,7 @@ async fn repo_add_team() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [
@@ -927,6 +950,7 @@ async fn repo_change_team_permissions() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -934,6 +958,7 @@ async fn repo_change_team_permissions() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [
@@ -982,6 +1007,7 @@ async fn repo_remove_team() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -989,6 +1015,7 @@ async fn repo_remove_team() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [
@@ -1036,6 +1063,7 @@ async fn repo_archive_repo() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1043,6 +1071,7 @@ async fn repo_archive_repo() {
                         archived: true,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -1088,6 +1117,7 @@ async fn repo_add_branch_protection() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1095,6 +1125,7 @@ async fn repo_add_branch_protection() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -1249,6 +1280,7 @@ async fn repo_update_branch_protection() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1256,6 +1288,7 @@ async fn repo_update_branch_protection() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -1408,6 +1441,7 @@ async fn repo_remove_branch_protection() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1415,6 +1449,7 @@ async fn repo_remove_branch_protection() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -1547,6 +1582,7 @@ async fn repo_environment_create() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1554,6 +1590,7 @@ async fn repo_environment_create() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -1611,6 +1648,7 @@ async fn repo_environment_delete() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1618,6 +1656,7 @@ async fn repo_environment_delete() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -1682,6 +1721,7 @@ async fn repo_environment_update() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1689,6 +1729,7 @@ async fn repo_environment_update() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -1747,6 +1788,7 @@ async fn repo_environment_update_branches() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1754,6 +1796,7 @@ async fn repo_environment_update_branches() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -1813,6 +1856,7 @@ async fn repo_add_custom_property() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1820,6 +1864,7 @@ async fn repo_add_custom_property() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -1871,6 +1916,7 @@ async fn repo_add_bool_custom_property() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1878,6 +1924,7 @@ async fn repo_add_bool_custom_property() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -1929,6 +1976,7 @@ async fn repo_add_string_array_custom_property() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -1936,6 +1984,7 @@ async fn repo_add_string_array_custom_property() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -2005,6 +2054,7 @@ async fn repo_remove_custom_property() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -2012,6 +2062,7 @@ async fn repo_remove_custom_property() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],
@@ -2061,6 +2112,7 @@ async fn repo_custom_property_undefined_at_org() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                     RepoSettings {
                         description: "",
@@ -2068,6 +2120,7 @@ async fn repo_custom_property_undefined_at_org() {
                         archived: false,
                         auto_merge_enabled: false,
                         delete_branch_on_merge: true,
+                        pull_request_creation_policy: All,
                     },
                 ),
                 permission_diffs: [],

@@ -7,7 +7,7 @@ use derive_builder::Builder;
 use rust_team_data::v1::{
     self, Bot, BranchProtectionMode, CustomPropertyValue as CustomPropertyScalar, Environment,
     GitHubTeam, MergeBot, MergeQueueMethod, Pages, PagesBuildType, PagesSource, Person,
-    ProtectionTarget, RepoPermission, TeamGitHub, TeamKind,
+    ProtectionTarget, PullRequestCreationPolicy, RepoPermission, TeamGitHub, TeamKind,
 };
 
 use crate::schema;
@@ -165,6 +165,7 @@ impl DataModel {
                     private: false,
                     allow_auto_merge: None,
                     delete_branch_on_merge: Some(repo.delete_branch_on_merge),
+                    pr_creation_policy: PullRequestCreationPolicy::All,
                     // Branch protections are deprecated so we don't test them anymore
                     branch_protections: vec![],
                     collaborators,
@@ -422,6 +423,7 @@ impl From<RepoData> for v1::Repo {
             private: false,
             auto_merge_enabled: allow_auto_merge,
             delete_branch_on_merge,
+            pr_creation_policy: PullRequestCreationPolicy::All,
             custom_properties,
         }
     }

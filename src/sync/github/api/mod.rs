@@ -430,6 +430,7 @@ pub(crate) struct Repo {
     pub(crate) private: bool,
     pub(crate) allow_auto_merge: Option<bool>,
     pub(crate) delete_branch_on_merge: Option<bool>,
+    pub(crate) pr_creation_policy: rust_team_data::v1::PullRequestCreationPolicy,
     // (pattern, branch protection ID)
     pub(crate) branch_protections: Vec<(String, String)>,
     pub(crate) collaborators: Vec<RepoUser>,
@@ -529,6 +530,7 @@ pub(crate) struct RepoSettings {
     pub archived: bool,
     pub auto_merge_enabled: bool,
     pub delete_branch_on_merge: bool,
+    pub pull_request_creation_policy: rust_team_data::v1::PullRequestCreationPolicy,
 }
 
 #[derive(Debug)]
