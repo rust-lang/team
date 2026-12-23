@@ -38,6 +38,9 @@ alumni = [
     "yodaldevoid", # For ssh2-rs
 ]
 
+[permissions]
+bors.libc.review = true
+
 [[github]]
 orgs = ["rust-lang"]
 

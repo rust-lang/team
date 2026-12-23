@@ -32,6 +32,7 @@ permissions-bors-repos = [
     # Repositories below use bors only for auxiliary functinoality
     "rust-clippy",
     "miri",
+    "libc",
 ]
 
 permissions-bools = [
