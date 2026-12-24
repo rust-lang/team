@@ -2,7 +2,9 @@ org = 'rust-lang'
 name = 'libc'
 description = 'Raw bindings to platform APIs for Rust'
 homepage = "https://docs.rs/libc"
+# bors is only used for squashing
 bots = [
+    'bors',
     'forking-renovate',
     'rustbot',
 ]
