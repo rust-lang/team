@@ -29,7 +29,7 @@ crabwatch-deny-list = [
 permissions-bors-repos = [
     "bors-kindergarten",
     "rust",
-    # Repositories below use bors only for auxiliary functinoality
+    # Repositories below use bors only for auxiliary functionality
     "rust-clippy",
     "miri",
     "libc",
