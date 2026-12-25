@@ -2,7 +2,10 @@ org = "rust-lang"
 name = "rustc-dev-guide"
 description = "A guide to how rustc works and how to contribute to it."
 homepage = "https://rustc-dev-guide.rust-lang.org"
-bots = ["rustbot"]
+bots = [
+  "rustbot",
+  "bors", # only used for auxiliary functionality, like squashing
+]
 delete-branch-on-merge = false
 
 [pages]

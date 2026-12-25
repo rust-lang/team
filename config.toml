@@ -33,6 +33,7 @@ permissions-bors-repos = [
     "rust-clippy",
     "miri",
     "libc",
+    "rustc-dev-guide",
 ]
 
 permissions-bools = [

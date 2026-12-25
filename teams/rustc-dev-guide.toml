@@ -28,6 +28,9 @@ alumni = [
     "togiberlin",
 ]
 
+[permissions]
+bors.rustc-dev-guide.review = true
+
 [leads-permissions]
 # Intended primarily for subtree syncs.
 bors.rust.review = true
