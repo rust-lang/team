@@ -15,6 +15,10 @@ alumni = []
 [[github]]
 orgs = ["rust-lang"]
 
+[permissions]
+# For bors squashing
+bors.rustfmt.review = true
+
 [website]
 name = "Rustfmt contributors"
 description = "Helping the Rustfmt team with reviews and planning"
