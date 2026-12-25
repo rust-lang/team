@@ -30,10 +30,11 @@ permissions-bors-repos = [
     "bors-kindergarten",
     "rust",
     # Repositories below use bors only for auxiliary functionality
-    "rust-clippy",
-    "miri",
     "libc",
+    "miri",
+    "rust-clippy",
     "rustc-dev-guide",
+    "rustfmt",
 ]
 
 permissions-bools = [

@@ -20,6 +20,8 @@ orgs = ["rust-lang"]
 [permissions]
 # Primarily for subtree syncs and other rustfmt-related review.
 bors.rust.review = true
+# For bors squashing
+bors.rustfmt.review = true
 
 [website]
 name = "Rustfmt team"

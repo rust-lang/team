@@ -5,8 +5,9 @@ homepage = "https://rust-lang.github.io/rustfmt/"
 bots = [
     "renovate",
     "rustbot",
+    "bors", # only used for auxiliary functionality, like squashing
 ]
-delete-branch-on-merge = false
+delete-branch-on-merge = true
 
 [pages]
 build-type = "legacy"
