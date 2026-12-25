@@ -12,11 +12,18 @@ path = "/"
 
 [access.teams]
 book = "maintain"
+all = "write"
 
 [[rulesets]]
 pattern = "main"
 ci-checks = []
 required-approvals = 0
+allowed-merge-teams = ["book"]
+
+[[rulesets]]
+name = "Only allow the book team to create tags"
+pattern = "*"
+target = "tag"
 
 [environments.github-pages]
 branches = ["gh-pages"]
