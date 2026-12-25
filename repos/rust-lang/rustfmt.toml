@@ -6,7 +6,7 @@ bots = [
     "renovate",
     "rustbot",
 ]
-delete-branch-on-merge = false
+delete-branch-on-merge = true
 
 [pages]
 build-type = "legacy"
