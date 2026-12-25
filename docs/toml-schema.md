@@ -78,7 +78,6 @@ members = [
     "rust-highfive",
     "rfcbot",
     "craterbot",
-    "rust-timer",
     # Any subset of members may hold custom roles, beyond "Team leader" which is
     # controlled by the `leads` array above. Members with roles are written
     # using an inline table as follows. A simple string member like "bors" is

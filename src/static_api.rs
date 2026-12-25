@@ -122,6 +122,7 @@ impl<'a> Generator<'a> {
                         Bot::Renovate => v1::Bot::Renovate,
                         Bot::ForkingRenovate => v1::Bot::ForkingRenovate,
                         Bot::HerokuDeployAccess => v1::Bot::HerokuDeployAccess,
+                        Bot::RustTimer => v1::Bot::RustTimer,
                     })
                     .collect(),
                 teams: {
