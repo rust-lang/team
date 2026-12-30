@@ -8,7 +8,6 @@ members = [
     "JohnTitor",
     "camelid",
     "jieyouxu",
-    "jyn514",
     "tshepang",
     "amanjeev",
     "Kobzol",
@@ -16,6 +15,7 @@ members = [
     "fallible-algebra",
 ]
 alumni = [
+    "jyn514",
     "LeSeulArtichaut",
     "Nashenas88",
     "chrissimpkins",

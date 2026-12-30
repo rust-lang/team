@@ -18,7 +18,6 @@ members = [
     "purplesyringa",
     "nia-e",
     "cyrgani",
-    "jyn514",
     "samueltardieu",
     "davidlattimore",
     "reddevilmidzy",
@@ -36,6 +35,7 @@ members = [
 alumni = [
     "Dajamante",
     "JoelMarcey",
+    "jyn514",
 ]
 
 [permissions]
