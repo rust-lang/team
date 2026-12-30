@@ -6,11 +6,10 @@ kind = "working-group"
 leads = []
 members = [
     "davidlattimore",
-    "jyn514",
     "madsmtm",
     "mati865",
 ]
-alumni = []
+alumni = ["jyn514"]
 
 [website]
 name = "Linkers working area"
