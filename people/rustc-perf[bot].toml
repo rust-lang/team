@@ -1,0 +1,10 @@
+# GitHub App user account of the rustc-perf App (https://github.com/apps/rustc-perf).
+# We include it here because we need to give it bors try permissions, so that it can mark
+# PRs as rollup=iffy/never.
+name = "Rustc perf GitHub App account"
+github = "rustc-perf[bot]"
+github-id = 362027335
+
+[permissions]
+# Needed for @bors rollup.
+bors.rust.try = true

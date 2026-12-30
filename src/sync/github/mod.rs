@@ -52,6 +52,7 @@ enum GithubApp {
     Bors,
     Datadog,
     Triagebot,
+    RustTimer,
 }
 
 impl GithubApp {
@@ -63,6 +64,7 @@ impl GithubApp {
             7402 => Some(GithubApp::ForkingRenovateBot),
             59835 => Some(GithubApp::Triagebot),
             278306 => Some(GithubApp::Bors),
+            5954911 => Some(GithubApp::RustTimer),
             // Link for infra admins:
             // https://github.com/organizations/rust-lang/settings/apps/datadog-rust-lang
             3444461 => Some(GithubApp::Datadog),
@@ -79,6 +81,7 @@ impl Display for GithubApp {
             GithubApp::Bors => f.write_str("Bors"),
             GithubApp::Datadog => f.write_str("Datadog"),
             GithubApp::Triagebot => f.write_str("Triagebot"),
+            GithubApp::RustTimer => f.write_str("RustTimer"),
         }
     }
 }
@@ -1033,6 +1036,7 @@ impl SyncGitHub {
             Bot::Bors => Some(GithubApp::Bors),
             Bot::Datadog => Some(GithubApp::Datadog),
             Bot::Rustbot => Some(GithubApp::Triagebot),
+            Bot::RustTimer => Some(GithubApp::RustTimer),
             Bot::Highfive
             | Bot::Rfcbot
             | Bot::Craterbot
@@ -1199,7 +1203,7 @@ impl From<&Bot> for BotDetails {
             Bot::Rfcbot => write_access("rust-rfcbot"),
             Bot::Craterbot => write_access("craterbot"),
             Bot::LogAnalyzer => write_access("rust-log-analyzer"),
-            Bot::Bors | Bot::Datadog | Bot::Renovate | Bot::ForkingRenovate => {
+            Bot::Bors | Bot::Datadog | Bot::Renovate | Bot::ForkingRenovate | Bot::RustTimer => {
                 BotDetails::GitHubApp
             }
             // Unfortunately linking to Heroku requires admin access, since the integration creates
