@@ -1,5 +1,6 @@
 name = "triage"
 subteam-of = "launching-pad"
+kind = "marker-team"
 
 [people]
 leads = ["Dylan-DPC"]
@@ -46,7 +47,7 @@ alumni = [
 ]
 
 [website]
-name = "Triage Team"
+name = "Triage team"
 description = "Triaging repositories under the rust-lang organisation"
 zulip-stream = "t-release/triage"
 
@@ -54,4 +55,4 @@ zulip-stream = "t-release/triage"
 orgs = ["rust-lang"]
 
 [[zulip-groups]]
-name = "T-triage"
+name = "triage"
