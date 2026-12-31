@@ -5,6 +5,7 @@ subteam-of = "rust-analyzer"
 leads = []
 members = [
     "dfireBird",
+    "BenjaminBrienen",
     "DropDemBits",
     "Nadrieril",
     "roife",
