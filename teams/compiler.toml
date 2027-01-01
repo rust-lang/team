@@ -28,7 +28,7 @@ members = [
     "eholk",
     "est31",
     { github = "estebank", roles = ["compiler-maintainer"] },
-    { github = "fee1-dead", roles = ["compiler-maintainer"] },
+    "fee1-dead",
     "flodiebold",
     "fmease", 
     "GuillaumeGomez",

@@ -16,7 +16,6 @@ members = [
     # Intel
     "karolzwolak",
     # SPIRV
-    "fee1-dead",
     "eddyb",
     "Firestar99",
     # Offload

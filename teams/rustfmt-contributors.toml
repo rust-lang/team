@@ -5,12 +5,13 @@ subteam-of = "rustfmt"
 leads = ["Manishearth"]
 members = [
     "Manishearth",
-    "fee1-dead",
     "camsteffen",
     "estebank",
     "matthewhughes934",
 ]
-alumni = []
+alumni = [
+    "fee1-dead",
+]
 
 [[github]]
 orgs = ["rust-lang"]

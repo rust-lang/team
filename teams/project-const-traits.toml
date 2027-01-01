@@ -3,9 +3,7 @@ kind = "project-group"
 subteam-of = "compiler"
 
 [people]
-leads = [
-    "fee1-dead",
-]
+leads = []
 members = [
     "fee1-dead",
     "fmease",
