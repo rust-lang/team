@@ -6,4 +6,3 @@ delete-branch-on-merge = false
 
 [access.teams]
 spec = 'maintain'
-spec-contributors = "write"
